@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1hNG7/hWjHhmARqSjNh9cpkC3icPlH2NrZUqiXavH3s='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090f20">
 <title>Student AI literacy · Survey Lab</title>
@@ -210,6 +211,26 @@ td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions,.chartfoot,.chev,dialog,#deck,#toast,footer,.switch{display:none!important}.wrap{width:96%}.intro{padding-block:20px}.notes,.mainpanel{break-inside:avoid}body{overflow:visible!important}.nav{height:55px}.line{min-height:60px}}
 .datatabs{display:flex;margin-bottom:24px;flex-wrap:wrap}.datatabs button{flex:1 1 auto}.sheetfield{display:grid;gap:8px;margin:16px 0;font-weight:600}.sheetfield textarea{box-sizing:border-box;width:100%;min-width:0;border-radius:10px;border:1px solid #526483;padding:12px;font:400 .91rem/1.5 ui-monospace,monospace;color:#e1ecfe;background:#090f20;min-height:108px;resize:vertical;white-space:pre;overflow:auto}.sheetfield textarea:focus{outline:2px solid #54dfcc;outline-offset:2px}#sessionPreview{background:#1b3044;padding:5px 14px;margin-top:14px;border-radius:10px;color:#ace8e2;flex-wrap:wrap;font-size:.93rem;gap:0 12px}
+.vfield{display:grid;gap:7px;min-width:0;font-size:.9rem;font-weight:600;color:#c7d5ed}
+.vfield input,.vfield select{min-width:0;width:100%;height:44px;background:#0b1426;color:#f1f6ff;border:1px solid #50617f;border-radius:9px;font-size:1rem;font-weight:450;padding:0 12px}
+.vfield select:focus-visible{outline:3px solid var(--post);outline-offset:2px}
+.vform>.vfield,.vform>.vfields,.vfile{margin-top:16px}.vfile{display:grid;gap:12px;--t:#7de9df}
+.vfields,#filters,.vsummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.vsummary{margin:15px 0}.vsummary div{border-radius:12px;background:#1a2841;padding:12px 16px}.vsummary span{color:#c5d0e4;font-size:.91rem}.vsummary b{display:block;font-size:1.9rem;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums}
+.vpre{color:#c1b6ff}.vpost{color:#67e9d5}.content .vtitle{margin:20px 0 6px}.vtitle h3{margin:0}
+.vgroup{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:15px 0;border-block-start:1px solid var(--border);overflow-wrap:anywhere}
+.vgroup span{display:block;margin-top:4px}.vgroup .btn{padding:5px 12px;font-size:.88rem}
+.content .vfoot{margin-top:16px;color:#adbed9}#vError:not(:empty){color:#ffc7b8;padding:12px 0 5px;font-weight:550}
+.vbackup,#privateControls{padding:20px 22px;border-radius:16px;margin-bottom:20px;border:1px solid #326063;background:linear-gradient(112deg,#102d39,#131f34)}
+.vbackup{display:flex;gap:16px;align-items:center}.vbackup .btn{flex:none}
+.vdetails{padding:9px 0;border-top:1px solid var(--border)}.vdetails summary{font-size:1rem;font-weight:600}.vdetails p{margin:4px 0 12px}
+#privateControls .between,#privateControls .actions{gap:10px;flex-wrap:wrap}#privateControls h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:#7de9df;font-size:1.04rem;letter-spacing:0}
+#visibleN{font-size:.95rem;color:#c8d5eb;font-weight:470}#filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;margin-top:14px}
+#filters .mini{grid-column:1/-1}.vnote{margin-bottom:14px}.vtabs button{min-height:40px}
+@media(max-width:760px){.vgroup{grid-template-columns:1fr auto;gap:6px 10px}.vgroup div:first-child{grid-column:1/-1}.vbackup{display:grid}.vfields{grid-template-columns:1fr}.vtabs button{flex:1 1 46%}#filters{grid-template-columns:1fr 1fr}.vsummary{gap:6px}.vsummary div{padding:10px 8px}.vsummary span{font-size:.83rem}.vsummary b{font-size:1.5rem}#privateControls{padding:15px}#privateControls .actions{gap:6px}#privateControls .btn{padding:0 10px;font-size:.87rem}}
+@media(max-width:480px){#filters{grid-template-columns:1fr;gap:9px}#privateControls .btn{flex:auto}#privateControls .actions{width:100%}.vsummary span{display:block;min-height:2.5em}#filters .link{justify-self:start}.vform input[type=file]{font-size:.8rem}}
+@media print{#privateControls,#sessionPreview{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -218,7 +239,7 @@ td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px
   <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#aa9aff" d="M1 30 9 12h7L8 30z"/><path fill="#54dfcc" d="M11 30 22 5h7L18 30z"/><path fill="#54dfcc" d="m21 30 6.2-14h7L28 30z"/></svg>Survey Lab<span class="school">St. Petersburg College</span></div>
   <div class="actions">
    <button class="btn bare" data-act="method" aria-label="Methodology" title="Methodology"><span>Methodology</span></button>
-   <button class="btn secondary" data-act="import" aria-label="Import data" title="Import new survey data"><span>Import data</span></button>
+   <button class="btn secondary" id="manageButton" data-act="import" aria-label="Private data" title="Private data"><span>Private data</span></button>
    <button class="btn primary" data-act="present">Present</button>
   </div>
  </div>
@@ -233,6 +254,13 @@ td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px
   </div>
  </section>
  <div class="wrap">
+  <section id="privateControls" aria-labelledby="privateTitle" hidden>
+   <div class="between"><h2 id="privateTitle">Private preview <span id="visibleN"></span></h2>
+    <div class="actions"><button class="btn" data-act="add">Add responses</button><button class="btn" data-act="backups">Backups</button><button class="btn" data-act="lock">Lock</button></div>
+   </div>
+   <div id="filters"></div>
+  </section>
+
   <section class="mainpanel" aria-labelledby="survey">
    <div class="between head"><h2 id="survey">Survey comparison</h2>
     <div class="switch" role="group" aria-label="Compare surveys by">
@@ -241,7 +269,7 @@ td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px
      <button data-mode="distribution" aria-pressed="false">Distribution</button>
     </div>
    </div>
-   <div id="sessionPreview" class="between" hidden><span>Private preview in this tab</span><button class="link" data-act="reset">Restore original data</button></div>
+   <div id="sessionPreview" class="between" hidden><span>Temporary preview</span><button class="link" data-act="reset">Return to saved data</button></div>
    <div id="chart"></div>
    <div class="between chartfoot"><span id="hint"></span><button class="link" data-act="export">Export summary</button></div>
   </section>
@@ -259,9 +287,12 @@ td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px
 <div id="toast" role="status"></div><div class="sr" role="status" id="status"></div>
 <script type="application/json" id="initial">{"pre":{"total":8,"usable":8,"items":[[0,0,4,4,0],[0,4,0,4,0],[0,1,4,3,0],[0,1,2,5,0],[0,1,1,6,0]]},"post":{"total":6,"usable":4,"items":[[0,0,2,2,0],[0,0,2,2,0],[0,1,0,3,0],[0,0,1,3,0],[0,0,0,3,1]]}}</script>
 <script>
+(function(){
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const shapes={
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>',
+ database:'<ellipse cx="12" cy="5" rx="8.5" ry="3.5"/><path d="M3.5 5v14c0 4.6 17 4.6 17 0V5M3.5 12c0 4.6 17 4.6 17 0"/>',
  method:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
  import:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
  present:'<rect x="3" y="3.5" width="18" height="13" rx="2"/><path d="m8 21 4-4.5 4 4.5M10.5 7.3l4 2.7-4 2.7z" fill="currentColor" stroke-width="1.1"/>',
@@ -298,10 +329,11 @@ function measure(a){
 }
 function item(i){return {i,...topics[i],pre:measure(model.pre.items[i]),post:measure(model.post.items[i])}}
 const dec=(x,d=1)=>Number(x.toFixed(d)).toString();
-const pct=x=>dec(x)+'%';
-function fmt(x,m){return m==='mean'?x.toFixed(2):pct(x)}
+const pct=x=>Number.isFinite(x)?dec(x)+'%':'—';
+function fmt(x,m){return !Number.isFinite(x)?'—':m==='mean'?x.toFixed(2):pct(x)}
 function delta(r,m='agreement'){return r.post[m]-r.pre[m]}
 function diff(r,m='agreement'){
+ if(!r.pre.n||!r.post.n)return '<span class="diff equal" title="Both surveys are needed for a comparison">—</span>';
  const d=delta(r,m),abs=Math.abs(d),small=abs>1e-9&&abs<(m==='mean'?.005:.05);
  const label=(small?'&lt;':'')+(m==='mean'?(small?'0.01':abs.toFixed(2)):(small?'0.1':dec(abs))+' pp');
  return '<span class="diff '+(abs<1e-9?'equal':d<0?'down':'')+'">'+(abs<1e-9?'':d<0?'−':'+')+label+'</span>';
@@ -315,6 +347,7 @@ function legend(m){
 function stacked(r){
  return '<span class="stacks">'+['pre','post'].map((w,k)=>{
  const {n,a}=r[w];
+ if(!n)return '<span class="stackrow"><span>'+(k?'Post':'Pre')+'</span><span class="mini">No ratings</span></span>';
  return '<span class="stackrow"><span>'+(k?'Post':'Pre')+'</span><span class="segments">'+a.map((v,i)=>{
  const rate=100*v/n;
  return v?'<span class="segment" style="--c:var(--tone'+(i+1)+');width:'+rate+'%" title="'+scale[i]+' · '+v+' of '+n+' ('+pct(rate)+')">'+(rate>=10?'<span>'+pct(rate)+'</span>':'')+'</span>':'';
@@ -324,8 +357,8 @@ function stacked(r){
 function bars(r,m){
  let s='<span class="plot">'+[0,25,50,75,100].map(x=>'<span class="rule '+(!x?'first':'')+'" style="left:'+x+'%"></span>').join('');
  for(const w of ['pre','post']){
- const a=r[w],width=m==='mean'?25*(a.mean-1):a.agreement;
- s+='<span class="bar '+w+'" style="--w:'+width+'%" title="'+(m==='mean'?'Mean of '+a.n+' responses':a.yes+' of '+a.n+' agreed')+'"><strong>'+fmt(a[m],m)+'</strong></span>';
+ const a=r[w],width=!a.n?0:m==='mean'?25*(a.mean-1):a.agreement;
+ s+='<span class="bar '+w+'" style="--w:'+width+'%" title="'+(!a.n?'No ratings':m==='mean'?'Mean of '+a.n+' responses':a.yes+' of '+a.n+' agreed')+'"><strong>'+fmt(a[m],m)+'</strong></span>';
  }
  return s+'</span>'+diff(r,m);
 }
@@ -333,6 +366,7 @@ function readable(r,m){
  let words=r.name+'. ';
  for(const k of ['pre','post']){
  const a=r[k];words+=k+'-survey, '+a.n+' responses. ';
+ if(!a.n)continue;
  if(m==='distribution')words+=scale.map((s,i)=>s+' '+a.a[i]).join(', ')+'. ';
  else words+=m==='agreement'?a.yes+' agreed, '+pct(a.agreement)+'. ':'Mean '+fmt(a.mean,m)+'. ';
  }
@@ -343,7 +377,7 @@ function comparison(m,presenting=false){
  let rows=order.map(item);
  if(!presenting){
  if(sort==='survey')rows.sort((a,b)=>a.i-b.i);
- else rows.sort((a,b)=>(delta(b,metric)-delta(a,metric))*(sort==='desc'?1:-1));
+ else rows.sort((a,b)=>{const x=delta(a,metric),y=delta(b,metric);return !Number.isFinite(x)?Number.isFinite(y)?1:0:!Number.isFinite(y)?-1:(y-x)*(sort==='desc'?1:-1)});
  }
  const grid=mean?['1','2','3','4','5']:['0%','25%','50%','75%','100%'];
  const control=presenting?'Change':'<button data-act="sort" title="Change the row order" aria-label="Change sort order. Current order is '+(sort==='survey'?'survey order':sort==='desc'?'largest difference first':'smallest difference first')+'">Change '+icon(sort==='asc'?'sortup':'sort')+'</button>';
@@ -351,10 +385,12 @@ function comparison(m,presenting=false){
  return legend(m)+axis+rows.map(r=>'<button class="line '+(dist?'dist':'')+'" '+(presenting?'data-page="'+(order.indexOf(r.i)+1)+'"':'data-topic="'+r.i+'"')+' aria-label="'+(presenting?'Go to slide for '+r.name:readable(r,m))+'"><span class="topic"><span class="tile">'+icon(r.key)+'</span>'+r.name+'</span>'+(dist?stacked(r):bars(r,m))+icon('chev','chev')+'</button>').join('');
 }
 function tables(r){
- return '<table><caption class="sr">Counts and percentages for '+r.name+'</caption><thead><tr><th scope="col">Response</th><th scope="col">Pre (n = '+r.pre.n+')</th><th scope="col">Post (n = '+r.post.n+')</th></tr></thead><tbody>'+scale.map((label,i)=>'<tr><th scope="row">'+swatch(label,'tone'+(i+1))+'</th>'+[r.pre,r.post].map(x=>'<td>'+x.a[i]+' <small>('+pct(100*x.a[i]/x.n)+')</small></td>').join('')+'</tr>').join('')+'</tbody></table>';
+ return '<table><caption class="sr">Counts and percentages for '+r.name+'</caption><thead><tr><th scope="col">Response</th><th scope="col">Pre (n = '+r.pre.n+')</th><th scope="col">Post (n = '+r.post.n+')</th></tr></thead><tbody>'+scale.map((label,i)=>'<tr><th scope="row">'+swatch(label,'tone'+(i+1))+'</th>'+[r.pre,r.post].map(x=>!x.n?'<td>—</td>':'<td>'+x.a[i]+' <small>('+pct(100*x.a[i]/x.n)+')</small></td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 function insight(r){
  const a=r.pre,b=r.post;
+ if(!a.n&&!b.n)return 'There are no ratings for this question in the current selection.';
+ if(!a.n||!b.n){const x=a.n?a:b;return x.yes+' of '+x.n+' '+(a.n?'pre':'post')+'-survey respondents agreed. A comparison needs ratings from both surveys.'}
  if(a.yes===b.yes&&a.n!==b.n&&a.yes)return 'The same number agreed in each survey ('+a.yes+' of '+a.n+' before and '+b.yes+' of '+b.n+' after). The different group sizes explain the change in percentage.';
  if(Math.abs(delta(r))<1e-9&&Math.abs(a.no/a.n-b.no/b.n)>1e-9)
  return 'Agreement held at '+pct(a.agreement)+'. Disagreement went from '+a.no+' of '+a.n+' before to '+b.no+' of '+b.n+' after. The rest chose Neutral.';
@@ -371,7 +407,9 @@ function render(){
  $('#caution').innerHTML=icon('method')+'<span>The surveys compare group self-ratings. Responses cannot be matched by student, so individual growth is unknown.</span>';
  const left=item(2),right=item(1);
  $('#notes').innerHTML=[left,right].map(r=>'<article class="note"><h3>'+r.name+'</h3><p>'+insight(r)+'</p><button class="link" data-topic="'+r.i+'">View '+(r.i===2?'prompting':'comfort')+' responses</button></article>').join('');
- $('#sessionPreview').hidden=model===standard;
+ drawPrivate();
+ if(!model.pre.usable&&!model.post.usable)$('#hint').textContent='No ratings match this selection. Clear filters or add responses.';
+ else if([...model.pre.items,...model.post.items].some(a=>!sum(a)))$('#hint').textContent='A dash means there are no ratings or a comparison is unavailable.';
  $('#source').textContent=(model===standard?'ESC1000C survey':'Private preview')+' · '+model.pre.usable+' pre-surveys and '+model.post.usable+' post-surveys with AI ratings';
 }
 function openDialog(title,body){
@@ -381,7 +419,7 @@ function openDialog(title,body){
 }
 function detail(i){
  const r=item(i);
- openDialog(r.name,'<blockquote class="qtext">“'+r.q+'”</blockquote><div class="detailstat">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span class="mini">'+(j?'Post':'Pre')+' agreement</span><b>'+pct(r[w].agreement)+'</b> <span>('+r[w].yes+'/'+r[w].n+')</span></div>').join('')+diff(r)+'</div>'+tables(r)+'<p class="mini" style="margin-top:14px">Mean rating (1–5) &nbsp; Pre '+r.pre.mean.toFixed(2)+' &nbsp;·&nbsp; Post '+r.post.mean.toFixed(2)+' &nbsp;·&nbsp; pp = percentage points</p><div class="explain">'+insight(r)+'</div><div class="actions"><button class="btn" data-topic="'+order[(order.indexOf(i)+4)%5]+'">Previous topic</button><button class="btn primary" data-topic="'+order[(order.indexOf(i)+1)%5]+'">Next topic</button></div>');
+ openDialog(r.name,'<blockquote class="qtext">“'+r.q+'”</blockquote><div class="detailstat">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span class="mini">'+(j?'Post':'Pre')+' agreement</span><b>'+pct(r[w].agreement)+'</b> <span>'+(r[w].n?'('+r[w].yes+'/'+r[w].n+')':'No ratings')+'</span></div>').join('')+diff(r)+'</div>'+tables(r)+'<p class="mini" style="margin-top:14px">Mean rating (1–5) &nbsp; Pre '+fmt(r.pre.mean,'mean')+' &nbsp;·&nbsp; Post '+fmt(r.post.mean,'mean')+' &nbsp;·&nbsp; pp = percentage points</p><div class="explain">'+insight(r)+'</div><div class="actions"><button class="btn" data-topic="'+order[(order.indexOf(i)+4)%5]+'">Previous topic</button><button class="btn primary" data-topic="'+order[(order.indexOf(i)+1)%5]+'">Next topic</button></div>');
 }
 function methodology(){
  const pre=model.pre,post=model.post;
@@ -392,20 +430,20 @@ function methodology(){
  '<p style="margin-top:10px"><strong>Mean score</strong> assigns 1 to Strongly disagree, 2 to Disagree, 3 to Neutral, 4 to Agree and 5 to Strongly agree. Averaging assumes equal distances between choices. The bars start at 1, the lowest possible score.</p>'+
  '<p style="margin-top:10px"><strong>Distribution</strong> shows how responses split across all five options. Open a topic for exact counts. Calculations use unrounded values, so displayed totals or differences may vary slightly.</p>'+
  '<h3>What can we conclude?</h3><p>These are descriptive, unpaired comparisons. Changes could reflect who responded. Self-reported confidence and knowledge cannot establish proficiency or show that instruction caused a change.</p>'+
- '<div class="explain">For the prompting question, one post-survey response represents '+pct(100/item(2).post.n)+' of that group. Consider the counts alongside the percentages.</div>');
+ (item(2).post.n?'<div class="explain">For the prompting question, one post-survey response represents '+pct(100/item(2).post.n)+' of that group. Consider the counts alongside the percentages.</div>':'<div class="explain">A dash means there are no ratings or a comparison is unavailable.</div>'));
 }
 const slideTitles=['Overview',...order.map(i=>topics[i].name),'Discussion'];
 function showSlide(num){
  page=Math.max(0,Math.min(6,num));
- let html='<div class="kicker">ESC1000C <i>/</i> '+(page===0?'Survey overview':page===6?'Discussion':'Student AI literacy')+'</div>';
+ let html='<div class="kicker">ESC1000C <i>/</i> '+(page===0?'Survey overview':page===6?'Discussion':'Student AI literacy')+(collection?' <i>/</i> Private preview':'')+'</div>';
  if(!page){
  html+='<h2>Student AI literacy</h2>'+comparison('agreement',true)+'<p class="caution">Unmatched self-ratings before and after the learning sequence. Change is in percentage points (pp).</p>';
  }else if(page<6){
  const r=item(order[page-1]);
- html+='<h2>'+r.name+'</h2><blockquote class="statement">“'+r.q+'”</blockquote><div class="displaygrid"><div><h3>Agree or strongly agree</h3><div class="bigstats">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span>'+(j?'Post':'Pre')+'-survey</span><b>'+pct(r[w].agreement)+'</b><span>'+r[w].yes+' of '+r[w].n+'</span></div>').join('')+'</div></div>'+tables(r)+'</div><p class="readout">'+insight(r)+'</p>';
+ html+='<h2>'+r.name+'</h2><blockquote class="statement">“'+r.q+'”</blockquote><div class="displaygrid"><div><h3>Agree or strongly agree</h3><div class="bigstats">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span>'+(j?'Post':'Pre')+'-survey</span><b>'+pct(r[w].agreement)+'</b><span>'+(r[w].n?r[w].yes+' of '+r[w].n:'No ratings')+'</span></div>').join('')+'</div></div>'+tables(r)+'</div><p class="readout">'+insight(r)+'</p>';
  }else{
  const r=item(4),c=item(1);
- html+='<h2>How would we check for learning?</h2><div class="endnotes"><div><h3>Comfort with AI</h3><p>'+c.post.yes+' of '+c.post.n+' post-survey respondents felt comfortable using AI to generate information.</p><p style="margin-top:1em">'+comfortQuestion+'</p></div><div><h3>Checking accuracy</h3><p>'+r.post.yes+' of '+r.post.n+' post-survey respondents said they knew how to check AI output.</p><p style="margin-top:1em">'+accuracyTask+'</p></div></div><p class="readout"><b>For discussion</b> &nbsp; What evidence would convince you that a student can verify a claim independently?</p>';
+ html+='<h2>How would we check for learning?</h2><div class="endnotes"><div><h3>Comfort with AI</h3><p>'+(c.post.n?c.post.yes+' of '+c.post.n+' post-survey respondents felt comfortable using AI to generate information.':'No post-survey comfort ratings yet.')+'</p><p style="margin-top:1em">'+comfortQuestion+'</p></div><div><h3>Checking accuracy</h3><p>'+(r.post.n?r.post.yes+' of '+r.post.n+' post-survey respondents said they knew how to check AI output.':'No post-survey accuracy ratings yet.')+'</p><p style="margin-top:1em">'+accuracyTask+'</p></div></div><p class="readout"><b>For discussion</b> &nbsp; What evidence would convince you that a student can verify a claim independently?</p>';
  }
  $('#slide').innerHTML=html;$('#area').scrollTop=0;
  $('#deck .progress').style.width=100*(page+1)/7+'%';
@@ -488,14 +526,14 @@ function aggregate(text){
  return out;
 }
 function importTabs(active){
- return '<div class="switch datatabs" role="group" aria-label="Data tools">'+[['sheets','Google Sheets'],['prepare','Prepare rows'],['files','CSV comparison']].map(([key,title])=>'<button data-act="'+key+'" aria-pressed="'+(active===key)+'">'+title+'</button>').join('')+'</div>';
+ return vtabs('sheets')+'<p class="vnote mini">These tools are temporary. Your saved data stays unchanged.</p><div class="switch datatabs" role="group" aria-label="Data tools">'+[['sheets','Google Sheets'],['prepare','Prepare rows'],['files','CSV comparison']].map(([key,title])=>'<button data-act="'+key+'" aria-pressed="'+(active===key)+'">'+title+'</button>').join('')+'</div>';
 }
 function trackerUI(){
  openDialog('Import survey data',importTabs('sheets')+
  '<h3>Preview totals privately</h3><p>In the tracker, open <strong>Counts</strong> and copy <strong>A1:J11</strong>, including the headers. Paste the cells below. Your preview stays in this tab and leaves the public charts unchanged.</p>'+
  '<label class="sheetfield">Counts from Google Sheets<textarea id="countsPaste" spellcheck="false" autocomplete="off" placeholder="Paste 10 rows of counts plus the header here"></textarea></label>'+
  '<p class="mini">Adding Canvas responses to your tracker? Use <strong>Prepare rows</strong> first.</p><p id="err" role="alert"></p>'+
- '<div class="actions">'+(model!==standard?'<button class="btn" data-act="reset">Restore original data</button>':'')+'<button class="btn primary" data-act="preview">Preview charts</button></div>');
+ '<div class="actions">'+(oneTime?'<button class="btn" data-act="reset">Return to saved data</button>':'')+'<button class="btn primary" data-act="preview">Preview charts</button></div>');
 }
 function readCounts(text){
  const [head,...rows]=parseCSV(text.trim());
@@ -517,7 +555,7 @@ function readCounts(text){
 }
 function previewTracker(){
  try{
- model=readCounts($('#countsPaste').value);sort='desc';render();modal.close();
+ model=readCounts($('#countsPaste').value);oneTime=true;sort='desc';render();modal.close();
  toast('Private preview loaded. The public page has not changed.');
  }catch(e){$('#err').textContent=e.message}
 }
@@ -583,7 +621,7 @@ function importUI(){
  '<div class="filegrid"><label class="filebox pre"><b>Pre-survey CSV</b><input type="file" id="preFile" accept=".csv,.tsv,text/csv"></label><label class="filebox post"><b>Post-survey CSV</b><input type="file" id="postFile" accept=".csv,.tsv,text/csv"></label></div>'+
  '<details><summary>File format and Google Sheets</summary><p>Use the original Canvas survey exports or download the template below. For Google Sheets, use one tab per survey and download each tab as a CSV file. Keep the column headings. Use one row per submission.</p><p style="margin-top:10px">Enter ratings as 1–5 or as Strongly disagree, Disagree, Neutral, Agree or Strongly agree. Leave missing ratings blank. The app reads only the five AI questions.</p><button class="link" data-act="template">'+icon('export')+'Download CSV template</button></details>'+
  '<div class="explain">To keep updated results, choose <strong>Save offline copy</strong> at the bottom of the page. The copy contains only summary counts. Reloading this page restores the original results.</div><p role="alert" id="err"></p>'+
- '<div class="actions">'+(model!==standard?'<button class="btn" data-act="reset">Restore original data</button>':'')+'<button class="btn primary" data-act="apply">Update charts</button></div>');
+ '<div class="actions">'+(oneTime?'<button class="btn" data-act="reset">Return to saved data</button>':'')+'<button class="btn primary" data-act="apply">Update charts</button></div>');
 }
 async function applyFiles(){
  const warning=$('#err'),apply=$('[data-act=apply]');
@@ -596,7 +634,7 @@ async function applyFiles(){
  if(input[0]===input[1])throw Error('The two files are identical. Check that you selected different survey exports.');
  const clean=input.map((str,j)=>{try{return aggregate(str)}catch(e){throw Error((j?'Post':'Pre')+'-survey — '+e.message)}});
  if(!modal.open||!warning.isConnected)return;
- model={pre:clean[0],post:clean[1]};sort='desc';render();modal.close();
+ model={pre:clean[0],post:clean[1]};oneTime=true;sort='desc';render();modal.close();
  toast('Updated with '+model.pre.usable+' pre-surveys and '+model.post.usable+' post-surveys.');
  }catch(e){warning.textContent=e.message}
  finally{apply.disabled=false}
@@ -608,7 +646,7 @@ function download(name,content,type='text/csv;charset=utf-8'){
 function exportSummary(){
  const rows=[['Topic','Question','Survey','All submissions','Submissions with AI ratings','Valid answers',...scale,'Agree or strongly agree (count)','Agreement (%)','Mean (1-5)','Post minus pre (percentage points)','Post minus pre (mean)']];
  topics.forEach((_,i)=>{const r=item(i);for(const w of ['pre','post']){
- const a=r[w];rows.push([r.name,r.q,w,model[w].total,model[w].usable,a.n,...a.a,a.yes,a.agreement.toFixed(2),a.mean.toFixed(3),w==='post'?delta(r).toFixed(2):'',w==='post'?delta(r,'mean').toFixed(3):'']);
+ const a=r[w];rows.push([r.name,r.q,w,model[w].total,model[w].usable,a.n,...a.a,a.yes,a.n?a.agreement.toFixed(2):'',a.n?a.mean.toFixed(3):'',w==='post'&&r.pre.n&&r.post.n?delta(r).toFixed(2):'',w==='post'&&r.pre.n&&r.post.n?delta(r,'mean').toFixed(3):'']);
  }});
  download('AI-survey-summary.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'));
 }
@@ -619,22 +657,401 @@ function saveCopy(){
  template.querySelector('#initial').textContent=JSON.stringify(model);
  download('Student-AI-Literacy.html','<!doctype html>\n'+template.outerHTML,'text/html;charset=utf-8');
 }
+// Protected records stay inside this closure. The public page contains no local password verifier.
+const FORMAT='ESC1000C.AI.1', rounds=900000, enc=new TextEncoder(), decoder=new TextDecoder();
+function as64(data){
+ const a=new Uint8Array(data);let s='';
+ for(let k=0;k<a.length;k+=8192)s+=String.fromCharCode(...a.subarray(k,k+8192));
+ return btoa(s);
+}
+function un64(t){return Uint8Array.from(atob(t),c=>c.charCodeAt(0))}
+const rnd=size=>crypto.getRandomValues(new Uint8Array(size));
+async function derive(password,salt){
+ const secret=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:rounds},secret,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(state,key,salt){
+ const iv=rnd(12);
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(FORMAT)},key,enc.encode(JSON.stringify(state)));
+ return {format:FORMAT,salt:as64(salt),iv:as64(iv),data:as64(box)};
+}
+function unpack(input){
+ try{
+ const e=JSON.parse(input);
+ if(e.format!==FORMAT||typeof e.salt!=='string'||typeof e.iv!=='string'||typeof e.data!=='string'||e.data.length>35000000||un64(e.iv).length!==12||un64(e.salt).length!==16||un64(e.data).length<17)throw Error();
+ return {format:FORMAT,salt:e.salt,iv:e.iv,data:e.data};
+ }catch{throw Error('Select an encrypted Survey Lab backup (.json). A CSV belongs in Add responses.')}
+}
+const tagKeys=['semester','section','instructor'], tagLabels=['Semester','Course section','Instructor'];
+function labels(meta){
+ return Object.fromEntries(tagKeys.map(k=>{
+ const v=meta[k];
+ if(typeof v!=='string'||!v.trim()||v.length>80||/[\u0000-\u001f\u007f]/.test(v))throw Error('Use a short name for each group field.');
+ return [k,v.trim().replace(/\s+/g,' ')];
+ }));
+}
+function cleanDatabase(o){
+ if(!o||!Array.isArray(o.groups)||!o.groups.length||o.groups.length>10000)throw Error('Invalid survey collection.');
+ const known=new Set();
+ return {groups:o.groups.map(g=>{
+ if(!Array.isArray(g.rows)||!g.rows.length)throw Error('Invalid group.');
+ const rows=g.rows.map(r=>{
+ if(!Array.isArray(r)||r.length!==7||!['Pre','Post'].includes(r[0])||typeof r[6]!=='string'||!/^cv-[0-9a-f]{24}$/.test(r[6])||!r.slice(1,6).every(x=>x===null||(Number.isInteger(x)&&x>=1&&x<=5)))throw Error('Invalid survey response.');
+ const id=r[6];if(known.has(id))throw Error('Duplicate key in backup.');known.add(id);return r;
+ });
+ return {...labels(g),rows};
+ })};
+}
+async function unseal(box,password){
+ try{
+ const salt=un64(box.salt),key=await derive(password,salt);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(box.iv),additionalData:enc.encode(FORMAT)},key,un64(box.data));
+ return {key,salt,state:cleanDatabase(JSON.parse(decoder.decode(plain)))};
+ }catch{throw Error('Unable to unlock. Check the password and make sure the backup is intact.')}
+}
+const totalRecords=o=>o.groups.reduce((n,g)=>n+g.rows.length,0);
+const matchTags=(a,b)=>tagKeys.every(k=>a[k].toLowerCase()===b[k].toLowerCase());
+const answered=row=>row.slice(1,6).some(v=>v!==null);
+function mergeGroups(base,additional){
+ const existing=new Map(),groups=base.groups.map(g=>({...g,rows:[...g.rows]}));
+ for(const g of groups)for(const r of g.rows)existing.set(r[6],[g,r]);
+ const stats={Pre:0,Post:0,blank:0,duplicates:0,conflicts:0};
+ for(const raw of additional.groups){
+ const meta=labels(raw);
+ let target=groups.find(g=>matchTags(g,meta));
+ for(const row of raw.rows){
+ const prior=existing.get(row[6]);
+ if(prior){
+ if(prior[1].some((v,i)=>v!==row[i]))stats.conflicts++;else stats.duplicates++;
+ continue;
+ }
+ if(!target){target={...meta,rows:[]};groups.push(target)}
+ target.rows.push(row);existing.set(row[6],[target,row]);stats[row[0]]++;if(!answered(row))stats.blank++;
+ }
+ }
+ return {state:cleanDatabase({groups}),stats};
+}
+function summarize(collection,filters={}){
+ const model={};
+ for(const w of ['pre','post'])model[w]={total:0,usable:0,items:Array.from({length:5},()=>[0,0,0,0,0])};
+ for(const g of collection.groups){
+ if(tagKeys.some(k=>filters[k]&&filters[k]!==g[k]))continue;
+ for(const r of g.rows){
+ const survey=model[r[0].toLowerCase()];survey.total++;
+ if(!answered(r))continue;
+ survey.usable++;
+ for(let j=1;j<=5;j++)if(r[j]!==null)survey.items[j-1][r[j]-1]++;
+ }
+ }
+ return model;
+}
+// IndexedDB stores just a sealed document. Compare the previous version in the write transaction.
+function storage(next,previous,check=()=>true){
+ return new Promise((resolve,reject)=>{
+ const fail=()=>reject(Error('This browser could not save the encrypted data. Check storage permissions and available space.'));
+ let req;
+ try{req=indexedDB.open('ESC1000C.survey.lab',1)}catch{fail();return}
+ req.onupgradeneeded=()=>req.result.createObjectStore('encrypted');
+ req.onerror=fail;
+ req.onsuccess=()=>{
+ const db=req.result,tx=db.transaction('encrypted',next?'readwrite':'readonly'),table=tx.objectStore('encrypted');
+ let current,issue;
+ const q=table.get('collection');
+ q.onsuccess=()=>{
+ current=q.result;
+ if(!next)return;
+ if((current?.iv||null)!==(previous?.iv||null)||!check()){
+ issue='The collection was locked or changed in another tab. Lock and reopen it before saving.';tx.abort();return;
+ }
+ table.put(next,'collection');
+ };
+ tx.oncomplete=()=>{db.close();resolve(next||current||null)};
+ tx.onabort=()=>{db.close();if(issue)reject(Error(issue));else fail()};
+ tx.onerror=fail;
+ };
+ });
+}
+
+
+let collection=null, selected={}, draft=null, sessionTimer, touched=0, saving=false, passEpoch=0, oneTime=false;
+const idlePeriod=15*60*1000;
+function esc(v){return String(v).replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';')}
+function ensureWebCrypto(){
+ if(!window.isSecureContext||!globalThis.crypto?.subtle||!globalThis.indexedDB)throw Error('Open the HTTPS presentation in a browser with local storage enabled.');
+}
+function touch(){
+ if(!collection)return;
+ if(touched&&Date.now()-touched>=idlePeriod){lockCollection();return}
+ touched=Date.now();clearTimeout(sessionTimer);
+ sessionTimer=setTimeout(()=>lockCollection('Private data locked after 15 minutes of inactivity.'),idlePeriod);
+}
+for(const event of ['pointerdown','keydown','input','wheel'])document.addEventListener(event,touch,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&collection&&Date.now()-touched>=idlePeriod)lockCollection()});
+window.addEventListener('pagehide',()=>{if(collection||modal.open)lockCollection('')});
+function lockCollection(message='Private data locked.'){
+ ++passEpoch;clearTimeout(sessionTimer);touched=0;collection=null;draft=null;selected={};oneTime=false;
+ if(!deck.hidden)end();
+ if(modal.open)modal.close();
+ $('#body').replaceChildren();$('#slide').replaceChildren();$('#filters').replaceChildren();
+ $('#toast').textContent='';$('#dialogtitle').textContent='';$('#status').textContent='';model=standard;sort='desc';
+ render();if(message)toast(message);
+}
+function vError(msg){
+ const area=$('#vError');
+ if(area){area.textContent=msg;if(msg)area.scrollIntoView({block:'nearest'})}
+}
+const errorArea='<p role="alert" id="vError"></p>';
+const passwordField=(id,label,autofill='current-password')=>'<label class="vfield">'+label+'<input type="password" required autocomplete="'+autofill+'" autocapitalize="off" spellcheck="false" id="'+id+'" maxlength="512"></label>';
+const backupField='<label class="filebox vfile"><b>Encrypted backup</b><input required type="file" accept=".json,application/json" id="encryptedFile"></label>';
+async function readBackup(file){
+ if(!file||file.size>36000000)throw Error('Choose a Survey Lab backup smaller than 36 MB.');
+ return unpack(await file.text());
+}
+function workForm(id,task){
+ const form=document.getElementById(id);
+ form.addEventListener('submit',async event=>{
+ event.preventDefault();if(saving)return;
+ const submit=form.querySelector('button[type="submit"]'),ticket=passEpoch;
+ const current=()=>form.isConnected&&modal.open&&ticket===passEpoch;
+ try{saving=true;submit.disabled=true;form.setAttribute('aria-busy','true');vError('');await task(current)}
+ catch(e){if(current())vError(e.message||'This change could not be saved.')}
+ finally{saving=false;submit.disabled=false;form.removeAttribute('aria-busy')}
+ });
+}
+async function privateData(){
+ if(collection){manager();return}
+ const opening=++passEpoch;
+ openDialog('Private data','<p>Checking this browser…</p>'+errorArea);
+ try{
+ ensureWebCrypto();
+ const box=await storage();
+ if(opening!==passEpoch||!modal.open)return;
+ if(!box){installUI();return}
+ unlockUI(box);
+ }catch(e){if(opening===passEpoch)vError(e.message)}
+}
+function installUI(){
+ openDialog('Set up private data','<form class="vform" id="installForm"><p>On a new browser, choose your encrypted starter file or latest backup. You’ll need its password to open the data.</p>'+backupField+
+ '<p class="mini">This saves a locked copy in this browser. No files are uploaded. Use your latest backup when switching devices.</p>'+errorArea+
+ '<div class="actions"><button class="btn" type="button" data-act="close">Cancel</button><button class="btn primary" type="submit">Save locked copy</button></div></form>');
+ workForm('installForm',async current=>{
+ const box=await readBackup($('#encryptedFile').files[0]);
+ if(!current())return;
+ await storage(box,null,current);
+ if(current())unlockUI(box,true);
+ });
+}
+function unlockUI(box,justSaved=false){
+ openDialog('Unlock private data','<form class="vform" id="unlockForm"><p>'+(justSaved?'Your encrypted copy is saved in this browser. ':'')+'Enter your password to view saved responses, import new surveys and manage backups.</p>'+
+ passwordField('accessCode','Password')+errorArea+
+ '<div class="actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn primary">'+icon('lock')+'Unlock</button></div></form>'+
+ '<p class="mini vfoot">This browser locks on reload or after 15 minutes without activity. Keep a separate encrypted backup before clearing browser data.</p>'+
+ '<details><summary>Recover from a backup</summary><p class="mini">Use a separate browser profile to open another backup. To combine records here, unlock first and choose Backups.</p></details>');
+ $('#accessCode').focus();
+ workForm('unlockForm',async current=>{
+ const pw=$('#accessCode').value;$('#accessCode').value='';
+ const opened=await unseal(box,pw);
+ if(!current())return;
+ const latest=await storage();
+ if(!current())return;
+ if(!latest||latest.iv!==box.iv)throw Error('The collection has changed. Close and reopen Private data.');
+ collection={...opened,box};selected={};touched=0;touch();showCollection();manager();
+ });
+}
+function showCollection(){
+ if(!collection)return;
+ oneTime=false;model=summarize(collection.state,selected);sort='desc';render();
+}
+function drawPrivate(){
+ const enabled=!!collection;
+ const top=$('#manageButton'),label=enabled?'Manage data':'Private data';
+ top.innerHTML=icon(enabled?'database':'lock')+'<span>'+label+'</span>';top.setAttribute('aria-label',label);top.title=label;
+ $('#privateControls').hidden=!enabled;
+ $('#sessionPreview').hidden=!enabled||!oneTime;
+ if(!enabled){$('#visibleN').textContent='';return}
+ const groups=collection.state.groups;
+ $('#filters').innerHTML=oneTime?'<p class="mini">Temporary preview. Saved responses are unchanged.</p>':tagKeys.map((k,index)=>{
+ const values=[...new Set(groups.map(g=>g[k]))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ return '<label class="vfield">'+tagLabels[index]+'<select data-filter="'+k+'"><option value="">All '+['semesters','sections','instructors'][index]+'</option>'+values.map(v=>'<option value="'+esc(v)+'"'+(v===selected[k]?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+ }).join('')+'<button class="link" data-act="all" '+(tagKeys.some(k=>selected[k])?'':'disabled')+'>Clear filters</button>';
+ $('#visibleN').textContent=model.pre.usable+' pre  /  '+model.post.usable+' post';
+}
+function selectFilters(e){
+ const select=e.target,key=select.dataset.filter;
+ if(!collection||!tagKeys.includes(key))return;
+ selected[key]=select.value;showCollection();
+ $('#status').textContent='Showing '+model.pre.usable+' pre and '+model.post.usable+' post responses.';
+ $('#filters select[data-filter='+key+']')?.focus({preventScroll:true});
+}
+function vtabs(active){
+ return '<div class="switch datatabs vtabs" role="group" aria-label="Private data tools">'+[['manage','Saved data'],['add','Add responses'],['backups','Backups'],['sheets','Other tools']].map(([k,v])=>'<button data-act="'+k+'" aria-pressed="'+(active===k)+'">'+v+'</button>').join('')+'</div>';
+}
+function manager(){
+ if(!collection)return;
+ draft=null;const totals=summarize(collection.state);
+ openDialog('Manage private data',vtabs('manage')+
+ '<div class="vsummary"><div><span>Pre-surveys</span><b class="vpre">'+totals.pre.usable+'</b></div><div><span>Post-surveys</span><b class="vpost">'+totals.post.usable+'</b></div><div><span>Blank surveys</span><b>'+(totals.pre.total+totals.post.total-totals.pre.usable-totals.post.usable)+'</b></div></div>'+
+ '<div class="between vtitle"><h3>Saved groups</h3><button class="link" data-act="backups">'+icon('export')+'Backups</button></div>'+
+ '<div class="groupList">'+collection.state.groups.map((g,i)=>{
+ const m=summarize({groups:[g]});
+ return '<div class="vgroup"><div><strong>'+esc(g.semester)+'</strong><span class="mini">Section '+esc(g.section)+' · Instructor '+esc(g.instructor)+'</span></div><div class="mini">'+m.pre.usable+' pre / '+m.post.usable+' post</div><button class="btn" data-editgroup="'+i+'" aria-label="Edit labels for group '+(i+1)+'">Edit labels</button></div>';
+ }).join('')+'</div><p class="mini vfoot">Only this browser has this copy. Download a backup after each import. The public presentation stays unchanged.</p>'+
+ '<div class="actions"><button class="btn bare" data-act="lock">'+icon('lock')+'Lock</button><button class="btn" data-act="view">View charts</button><button class="btn primary" data-act="add">'+icon('import')+'Add responses</button></div>');
+}
+function tagFields(defaults={}){
+ const groups=collection.state.groups;
+ return '<div class="vfields">'+tagKeys.map((k,i)=>{
+ const vals=[...new Set(groups.map(g=>g[k]))];
+ const current=defaults[k]||'';
+ return '<label class="vfield">'+tagLabels[i]+'<input maxlength="80" id="v'+k+'" list="list'+k+'" autocomplete="off" value="'+esc(current)+'" placeholder="'+['e.g. Spring 2027','e.g. 1234','Name or code'][i]+'" '+(!i?'required':'')+'><datalist id="list'+k+'">'+vals.map(v=>'<option value="'+esc(v)+'"></option>').join('')+'</datalist></label>';
+ }).join('')+'</div>';
+}
+function inputTags(){
+ return labels(Object.fromEntries(tagKeys.map((k,i)=>[k,$('#v'+k).value.trim()||(i?'Unspecified':'')])));
+}
+async function persist(state,current,key=collection.key,salt=collection.salt){
+ const original=collection;
+ const clean=cleanDatabase(state),box=await seal(clean,key,salt);
+ if(box.data.length>35000000)throw Error('This collection would exceed the backup size limit. No responses have been added.');
+ if(!current()||original!==collection)return false;
+ await storage(box,original.box,()=>current()&&original===collection);
+ if(!current()||original!==collection)return false;
+ collection={key,salt,state:clean,box};selected={};draft=null;showCollection();return true;
+}
+function editGroup(i){
+ if(!collection)return;
+ const g=collection.state.groups[i];
+ openDialog('Edit group labels','<form class="vform" id="tagForm"><p>These labels apply to all '+g.rows.length+' submissions in this group. Use a code if you prefer to keep instructor names out of the data.</p>'+tagFields(g)+errorArea+
+ '<div class="actions"><button class="btn" type="button" data-act="manage">Cancel</button><button type="submit" class="btn primary">Save labels</button></div></form>');
+ workForm('tagForm',async current=>{
+ const meta=inputTags();
+ if(collection.state.groups.some((x,j)=>i!==j&&matchTags(x,meta)))throw Error('Another group already has those labels. Choose a different section or name.');
+ const updated={groups:collection.state.groups.map((x,j)=>i===j?{...x,...meta}:x)};
+ if(await persist(updated,current))manager();
+ });
+}
+async function fileRows(source,wave){
+ const [header,...rows]=parseCSV(source),keys=header.map(norm);
+ if(['submitted','elapsedtime','attempt','itemid'].every(k=>keys.includes(k))){
+ return (await makeRows(source,wave)).map(row=>row.map(x=>x===''?null:x));
+ }
+ const id=keys.findIndex(k=>['submission key','response id','submission id'].includes(k));
+ if(id<0)throw Error('Use an original Canvas CSV or include a stable Submission key in the template. For unkeyed files use Other tools and CSV comparison.');
+ const cols=topics.map(t=>keys.findIndex(h=>[t.short,t.q,t.name].map(norm).includes(h)));
+ if(cols.includes(-1))throw Error('Include all five AI question columns from the template.');
+ const out=[];
+ for(const [idx,r] of rows.entries()){
+ const key=r[id]?.trim();if(!key||r.length!==header.length)throw Error('Check the submission key and fields on row '+(idx+2)+'.');
+ const scores=cols.map(j=>{
+ const v=r[j].trim();if(!v)return null;
+ const grade=/^[1-5](?:\.0+)?$/.test(v)?Number(v):scale.map(norm).indexOf(norm(v))+1;
+ if(!grade)throw Error('Use a Likert label or rating from 1 to 5 on row '+(idx+2)+'.');return grade;
+ });
+ const code=/^cv-[0-9a-f]{24}$/.test(key)?key:await submissionKey(['manual',wave,key]);
+ out.push([wave,...scores,code]);
+ }
+ return out;
+}
+function addData(){
+ if(!collection)return;
+ draft=null;
+ openDialog('Add survey responses',vtabs('add')+
+ '<form class="vform" id="batchForm"><p>Add either survey or both. Select an existing group or type the new labels below.</p>'+
+ tagFields(selected)+
+ '<div class="filegrid"><label class="filebox pre"><b>Pre-survey CSV</b><input type="file" id="priorFile" accept=".csv,.tsv,text/csv"></label><label class="filebox post"><b>Post-survey CSV</b><input type="file" id="laterFile" accept=".csv,.tsv,text/csv"></label></div>'+
+ '<p class="mini">Use the original Canvas exports. Only the five ratings, group labels and a submission fingerprint are saved. Repeated keys are skipped across groups.</p>'+
+ '<details><summary>Using a different CSV?</summary><p class="mini">Use one row per submission and a unique, stable submission code. Enter ratings from 1 to 5 or Likert labels. Leave missing answers blank. Avoid names and student IDs.</p><button type="button" data-act="keytemplate" class="link">'+icon('export')+'Download template</button></details>'+errorArea+
+ '<div class="actions"><button type="button" class="btn" data-act="manage">Cancel</button><button type="submit" class="btn primary">Review import</button></div></form>');
+ workForm('batchForm',async current=>{
+ const meta=inputTags(),files=[$('#priorFile').files[0],$('#laterFile').files[0]];
+ if(!files.some(Boolean))throw Error('Select at least one CSV.');
+ if(files.some(f=>f&&(!/\.(csv|tsv)$/i.test(f.name)||f.size>35000000)))throw Error('Select CSV or TSV files up to 35 MB each.');
+ const sources=await Promise.all(files.map(f=>f?f.text():null));
+ if(sources[0]===sources[1])throw Error('You selected the same file twice. Choose different exports.');
+ const rows=(await Promise.all(sources.map((s,i)=>s===null?[]:fileRows(s,i?'Post':'Pre')))).flat();
+ if(!current())return;
+ reviewMerge({groups:[{...meta,rows}]},false);
+ });
+}
+function reviewMerge(incoming,restore){
+ draft=mergeGroups(collection.state,incoming);
+ const {Pre,Post,duplicates,conflicts,blank}=draft.stats;
+ const n=Pre+Post, tags=incoming.groups[0];
+ openDialog(restore?'Review backup':'Review import',
+ '<p>'+(restore?incoming.groups.length+' saved groups in this backup.':esc(tags.semester)+' · Section '+esc(tags.section)+' · Instructor '+esc(tags.instructor))+'</p>'+
+ '<div class="vsummary"><div><span>New pre</span><b class="vpre">'+Pre+'</b></div><div><span>New post</span><b class="vpost">'+Post+'</b></div><div><span>Duplicates</span><b>'+duplicates+'</b></div></div>'+
+ '<p>'+n+' new submissions, including '+blank+' blank. Blank submissions are recorded but excluded from the results.</p>'+
+ (conflicts?'<p class="explain">'+conflicts+' matching keys have different answers or survey labels. The saved responses will be kept. Check the source files before continuing.</p>':'')+
+ '<form id="confirmForm" class="vform">'+errorArea+'<div class="actions"><button class="btn" type="button" data-act="'+(restore?'backups':'add')+'">Back</button>'+
+ (n?'<button class="btn primary" type="submit">Save '+n+' new</button>':'<button class="btn primary" type="button" data-act="manage">Done</button>')+'</div></form>');
+ if(!n){draft=null;return}
+ workForm('confirmForm',async current=>{
+ if(await persist(draft.state,current)){
+ modal.close();toast('Saved '+n+' new submissions. All groups are shown.');
+ }
+ });
+}
+
+
+function backups(){
+ if(!collection)return;
+ draft=null;
+ openDialog('Backups and password',vtabs('backups')+
+ '<div class="vbackup"><div><h3>Encrypted backup</h3><p class="mini">Includes all '+totalRecords(collection.state)+' submissions and group labels, even when filtered. Save a copy after each change.</p></div><button class="btn primary" data-act="downloadbackup">'+icon('export')+'Download backup</button></div>'+
+ '<details class="vdetails"><summary>Open this collection on another device</summary><p>Move the latest backup to the other device. Open the presentation, choose <strong>Private data</strong>, select the file and enter its password. Changes stay in each browser until you transfer another backup.</p></details>'+
+ '<details class="vdetails"><summary>Merge an encrypted backup</summary><form id="mergeForm" class="vform"><p class="mini">Add missing submissions to this browser. Existing responses and their labels are kept.</p>'+backupField+passwordField('backupKey','Password for this backup','off')+'<div class="actions"><button class="btn primary" type="submit">Review backup</button></div></form></details>'+
+ '<details class="vdetails"><summary>Change password</summary><form id="pwForm" class="vform"><p class="mini">Choose a unique passphrase of at least 12 characters. Previous backups still need their original passwords. A lost password cannot be reset.</p>'+
+ passwordField('oldKey','Current password')+passwordField('newKey','New password','new-password')+passwordField('confirmKey','Repeat new password','new-password')+
+ '<div class="actions"><button class="btn primary" type="submit">Change password and lock</button></div></form></details>'+errorArea+
+ '<p class="mini vfoot">Clearing browser data can erase this copy. Keep a backup somewhere private.</p>');
+ workForm('mergeForm',async current=>{
+ const pw=$('#backupKey').value;$('#backupKey').value='';
+ const file=await readBackup($('#encryptedFile').files[0]);
+ const other=await unseal(file,pw);
+ if(current())reviewMerge(other.state,true);
+ });
+ workForm('pwForm',async current=>{
+ const old=$('#oldKey').value,pw=$('#newKey').value,again=$('#confirmKey').value;
+ if(pw.trim().length<12||pw===old)throw Error('Choose a different password with at least 12 characters.');
+ if(pw!==again)throw Error('The new passwords do not match.');
+ $('#oldKey').value=$('#newKey').value=$('#confirmKey').value='';
+ await unseal(collection.box,old);
+ if(!current())return;
+ const salt=rnd(16),key=await derive(pw,salt);
+ if(current()&&await persist(collection.state,current,key,salt))lockCollection('Password changed. Unlock and download a new backup.');
+ });
+}
+function downloadBackup(){
+ const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+ download('Survey-Lab-'+stamp+'.json',JSON.stringify(collection.box),'application/json');
+}
+function askExport(kind){
+ if(!collection){(kind==='csv'?exportSummary:saveCopy)();return}
+ openDialog('Save an unencrypted summary?', '<p>This '+(kind==='csv'?'CSV':'offline presentation')+' contains the counts for the current view. Anyone with the file can read these results. It excludes individual responses and group labels. Nothing will be published.</p><p class="mini vfoot">To save all your data privately, choose Backups instead.</p><div class="actions"><button class="btn bare" data-act="close">Cancel</button><button class="btn" data-act="backups">Backups</button><button class="btn primary" data-act="'+(kind==='csv'?'rawcsv':'rawhtml')+'">Save summary</button></div>');
+}
+$('#filters').addEventListener('change',selectFilters);
+const privateActions=new Set(['manage','add','backups','downloadbackup','rawcsv','rawhtml','view','lock','sheets','prepare','files','convert','preview','copy','template','keytemplate','apply','all','reset']);
+
 const actions={
- method:methodology,import:trackerUI,sheets:trackerUI,files:importUI,prepare:prepareUI,preview:previewTracker,convert:prepareRows,copy:copyRows,present,close:()=>modal.close(),export:exportSummary,save:saveCopy,
+ method:methodology,import:privateData,sheets:trackerUI,files:importUI,prepare:prepareUI,preview:previewTracker,convert:prepareRows,copy:copyRows,present,close:()=>modal.close(),export:()=>askExport('csv'),save:()=>askExport('html'),
+ manage:manager,add:addData,backups,downloadbackup:downloadBackup,lock:()=>lockCollection(),view:()=>{showCollection();modal.close()},all:()=>{selected={};showCollection();$('#filters select')?.focus()},
+ keytemplate:()=>download('Survey-Lab-template.csv',['Submission key',...topics.map(t=>t.short)].join(',')+'\r\n'),rawcsv:()=>{exportSummary();modal.close()},rawhtml:()=>{saveCopy();modal.close()},
  template:()=>download('AI-survey-template.csv',topics.map(t=>t.short).join(',')+'\r\n'),
- reset:()=>{model=standard;render();if(modal.open)modal.close();toast('Original survey restored.')},apply:applyFiles,
+ reset:()=>{showCollection();if(modal.open)modal.close();toast('Showing saved responses.')},
  sort:()=>{sort=sort==='desc'?'asc':sort==='asc'?'survey':'desc';render();$('[data-act=sort]').focus({preventScroll:true});$('#status').textContent=sort==='survey'?'Survey order.':sort==='asc'?'Smallest change first.':'Largest change first.'},
  exit:end,full:fullscreen,prev:()=>showSlide(page-1),next:()=>page===6?end():showSlide(page+1)
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(!collection&&privateActions.has(d.act))return;
+ if(d.editgroup!==undefined){if(collection)editGroup(Number(d.editgroup));return}
  if(d.act&&actions[d.act])actions[d.act]();
  else if(d.mode){mode=d.mode;render();$('#status').textContent='Showing '+b.textContent+' by topic.'}
  else if(d.topic!==undefined)detail(Number(d.topic));
  else if(d.page!==undefined){showSlide(Number(d.page));if(!b.isConnected)$('[data-act=next]').focus({preventScroll:true})}
 });
-modal.addEventListener('close',()=>{if(!modal.open)$('#body').replaceChildren()});
+modal.addEventListener('close',()=>{if(!modal.open){++passEpoch;draft=null;$('#body').replaceChildren()}});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 $$('[data-act],[data-mode]').forEach(b=>{
  const k=b.dataset.mode||b.dataset.act;
@@ -694,6 +1111,7 @@ function wave(canvas){
 }
 const watcher=new ResizeObserver(entries=>entries.forEach(e=>wave(e.target)));
 $$('.mesh').forEach(c=>watcher.observe(c));
+})();
 </script>
 </body>
 </html>
