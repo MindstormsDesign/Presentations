@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090f20">
+<title>Student AI literacy · Survey Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230a1021'/%3E%3Cpath d='M5 26l5-12h6l-5 12zm9 0L22 7h6l-8 19z' fill='%2357e4ce'/%3E%3Cpath d='M23 26l4-10h6l-4 10z' fill='%23a99aff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#080e1d;--panel:#10192d;--panel2:#17223a;--border:#2a354d;--line:#243049;--text:#f5f7ff;--sub:#b6c3da;--muted:#a2afcb;--pre:#aa9aff;--post:#54dfcc;--ink:#081123;--neg:#ff9f92;--tone1:#ed927f;--tone2:#f3c194;--tone3:#a4b1cc;--tone4:#56dcca;--tone5:#24a6a2;--r:18px;--gutter:clamp(22px,5.8vw,100px);--cols:minmax(238px,27%) minmax(0,1fr) 134px 25px;--gap:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-size:.9275rem;font-weight:550;background:none;border:0;cursor:pointer;line-height:1.3;padding:0;transition:background .16s,color .16s,border-color .16s}
+button:disabled{opacity:.4;cursor:default}
+a{color:var(--post)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8adaff;outline-offset:4px}
+svg{width:1.2em;height:1.2em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}h1{font-size:clamp(2.75rem,4.45vw,4.2rem);font-weight:675;letter-spacing:-.054em;margin:.18em 0 .23em}
+h2{font-size:1.55rem;letter-spacing:-.035em;font-weight:640}h3{font-size:1.13rem;letter-spacing:-.015em}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.wrap{width:min(calc(100% - 2 * var(--gutter)),1200px);margin:auto}
+.flex{display:flex;align-items:center}.between{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top{border-bottom:1px solid #212d45;background:#0a1121}
+.nav{height:74px;gap:20px}
+.brand{display:flex;align-items:center;font-weight:700;letter-spacing:-.04em;font-size:1.29rem;white-space:nowrap;gap:10px}
+.brand svg{width:34px;height:34px;stroke:none}
+.school{font-size:.91rem;font-weight:480;letter-spacing:.005em;border-left:1px solid #36415a;padding-left:19px;margin-left:9px;color:var(--sub)}
+.actions{display:flex;align-items:center;gap:12px}.btn{min-height:42px;padding:0 17px;border:1px solid #37435c;border-radius:10px;white-space:nowrap;letter-spacing:-.01em}
+.btn:hover:not(:disabled),.iconbtn:hover,.bare:hover{background:#202e48;border-color:#546380}
+.btn.primary{background:var(--post);border-color:var(--post);color:#061e24;font-weight:660}
+.btn.primary:hover:not(:disabled){background:#82efdc;border-color:#82efdc}
+.bare{border-color:transparent;color:#c2cde1;padding:0 12px}
+.iconbtn{border-radius:9px;min-width:40px;height:40px;color:var(--sub)}
+.mast{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 48% 114% at 82% 82%,#151e4b80,transparent)}
+.mesh{position:absolute;z-index:-2;inset:0 0 0 auto;width:64%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.intro{padding:clamp(33px,4.5vh,52px) 0 clamp(35px,4.7vh,54px)}
+.kicker{color:var(--post);font-size:.81rem;font-weight:670;letter-spacing:.135em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kicker i{font-style:normal;color:#687791;font-weight:400}
+.intro p{color:#c1cde1;line-height:1.48;font-size:clamp(1rem,1.26vw,1.17rem);letter-spacing:-.01em;max-width:min(55%,590px);text-wrap:balance}
+.mainpanel{--px:clamp(22px,2.5vw,36px);padding:26px var(--px) 0;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(120deg,#111b30,#10182b 65%);box-shadow:0 16px 55px #0002;position:relative}
+.head{gap:22px;flex-wrap:wrap}
+.switch{background:#090f20;display:inline-flex;border-radius:11px;border:1px solid #2a3550;padding:4px;gap:3px}
+.switch button{color:var(--muted);border:1px solid transparent;min-height:36px;padding:0 15px;font-size:.9rem;border-radius:7px;gap:8px}
+.switch button:hover{background:#182338;color:white}
+.switch button[aria-pressed=true]{background:#273553;color:#f6f8ff;border-color:#3c4b68;box-shadow:0 2px 7px #0003}
+.switch button[aria-pressed=true] svg{color:var(--post)}
+.keys,.legends,.swatch{display:flex;align-items:center;flex-wrap:wrap}
+.keys{margin:14px 0 23px;font-size:.92rem;gap:19px;color:var(--sub)}.legends{gap:20px;color:#e5edff;font-weight:530}
+.swatch{gap:7px}.swatch b{background:var(--c);width:11px;height:11px;border-radius:3px}.swatch small{font-size:inherit;color:var(--sub);font-weight:410}
+.help{border-left:1px solid #40506c;padding-left:19px}.distkey{font-size:.9rem;gap:18px}
+.axis,.line{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:center}
+.axis{min-height:32px;font-size:.84rem;color:var(--muted);margin-bottom:2px;padding-bottom:6px}
+.axis button{color:inherit;font-size:inherit;justify-self:start;gap:6px}.axis button:hover{color:white}
+.axis .deltahead{justify-self:end}.axis .axisnote{grid-column:2/-1;text-align:right}
+.ticks{position:relative;margin-right:51px;height:1.45em}.ticks span{position:absolute;transform:translateX(-50%);top:0}.ticks span:first-child{transform:none}
+.line{font-weight:inherit;font-size:1rem;width:100%;min-height:clamp(68px,8.35vh,86px);position:relative;text-align:left;border-top:1px solid var(--line);border-radius:0;isolation:isolate}
+.line:before{content:"";position:absolute;background:#202e47;inset:2px -14px;border-radius:9px;z-index:-1;opacity:0;transition:opacity .2s}
+.line:hover:before,.line:focus-visible:before{opacity:.7}.line:hover .chev,.line:focus-visible .chev{color:white}
+.topic{display:flex;align-items:center;gap:14px;line-height:1.28;font-weight:550;letter-spacing:-.012em}
+.tile{width:37px;height:37px;border-radius:10px;background:#a596ff14;color:#bbafff;display:grid;place-items:center;flex-shrink:0}
+.tile svg{width:21px;height:21px;stroke-width:1.7}
+.chev{color:#8899b9;justify-self:end;width:18px;height:18px}
+.plot{display:grid;align-content:center;position:relative;gap:9px;margin-right:51px;align-self:stretch;padding:12px 0;isolation:isolate}
+.rule{position:absolute;inset:0 auto 0 0;background:#2b3851;width:1px;z-index:-1}
+.rule:not(.first){background:linear-gradient(#43557480 45%,transparent 45%) top/1px 6px}
+.bar{position:relative;width:var(--w);background:var(--c);height:10px;display:block;border-radius:0 4px 4px 0;transition:width .35s ease-out}
+.bar strong{position:absolute;top:50%;left:calc(100% + 10px);transform:translateY(-51%);font-size:.89rem;color:var(--t);font-weight:640;white-space:nowrap;letter-spacing:-.012em}
+.pre{--c:var(--pre);--t:#c4baff}.post{--c:var(--post);--t:#6fead7}
+.diff{justify-self:end;display:inline-flex;align-items:center;gap:5px;color:#68ead5;font-size:.915rem;font-weight:630;letter-spacing:-.005em;background:#1cbaa319;border-radius:7px;padding:6px 10px;white-space:nowrap}
+.diff.equal{background:#a3b7e413;color:#bdc9e0}.diff.down{color:#ffb0a6;background:#fa856913}
+.chartfoot{border-top:1px solid #303d56;min-height:60px;color:var(--muted);font-size:.89rem;gap:20px}
+.chartfoot span,.link{display:inline-flex;align-items:center;gap:8px}.chartfoot svg{width:17px;height:17px}
+.link{color:#c7d5ed;white-space:nowrap;font-weight:530;font-size:.91rem;min-height:40px}.link:hover{color:var(--post);text-decoration:underline;text-underline-offset:4px}
+.caution{color:var(--muted);font-size:.94rem;line-height:1.55;display:flex;align-items:flex-start;gap:10px;margin:20px 3px 0}
+.caution svg{margin-top:3px}
+.insights{padding:39px 0 48px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-top:23px}
+.note{border-top:1px solid #35415b;padding:21px 0 0}.note h3{margin-bottom:10px}.note p{color:var(--sub);line-height:1.65}.note .link{margin-top:8px;color:var(--post)}
+footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:.9rem}
+.stacks{display:grid;gap:8px;flex:auto}.dist .stacks{grid-column:2/4;padding:13px 0}.stackrow{display:flex;align-items:center;gap:10px;font-size:.87rem;color:var(--sub)}
+.stackrow>span:first-child{width:3em;flex:none}.segments{display:flex;width:100%;overflow:hidden;border-radius:4px;background:#222d45;gap:0;height:21px}
+.segment{background:var(--c);color:#091121;text-align:center;line-height:21px;min-width:0;font-size:.81rem;font-weight:680;box-shadow:inset -1px 0 #111c31;overflow:hidden;white-space:nowrap}
+.segment:last-child{box-shadow:none}.stackn{width:5em;flex:none;text-align:right}
+dialog{background:#111b30;color:var(--text);padding:0;border:1px solid #344361;border-radius:20px;max-height:90dvh;max-width:min(92vw,750px);width:100%;box-shadow:0 24px 100px #0008;overscroll-behavior:contain}
+dialog::backdrop{background:#030817c9;backdrop-filter:blur(6px)}
+body:has(dialog[open]),body.showing{overflow:hidden}
+.modalhead{padding:23px 26px 16px 30px;position:sticky;top:0;background:#111b30;z-index:3;border-bottom:1px solid var(--line)}
+.modalhead h2{font-size:1.42rem}.content{padding:23px 30px 28px}
+.content p,.content li{color:#c5d0e4;line-height:1.6}.content h3{margin:24px 0 8px}.content h3:first-child{margin-top:0}.content ol{margin:0;padding-left:1.3em}.content li+li{margin-top:9px}
+.content strong{color:var(--text)}.content .actions{justify-content:flex-end;flex-wrap:wrap;margin-top:24px}
+.qtext{font-size:1.23rem;line-height:1.43;color:white;font-weight:490;letter-spacing:-.012em}
+.mini{font-size:.91rem;color:var(--muted)}
+.detailstat{margin:21px 0;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.detailstat b{font-size:1.55rem;letter-spacing:-.03em;color:var(--t)}
+.detailstat .pre{border-right:1px solid #3c4861;padding-right:15px}
+.detailstat .mini{display:block}.detailstat .diff{margin-left:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.96rem}
+td,th{padding:9px 3px;border-bottom:1px solid #2c3952}
+th{font-weight:530}th:first-child,td:first-child{text-align:left}thead{color:#b4c2dc;font-size:.88rem}
+td small{font-size:.9em;color:#b6c3de}
+.explain{background:#1b2943;color:#d7e4ff;border-left:3px solid var(--post);padding:15px 18px;border-radius:0 9px 9px 0;margin-top:21px}
+.filegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.filebox{display:grid;align-content:start;gap:9px;border:1px dashed #526483;background:#0c1427;padding:17px;border-radius:11px;min-width:0}
+.filebox b{color:var(--t)}input[type=file]{width:100%;font-size:.875rem;cursor:pointer}
+input::file-selector-button{font:inherit;background:#283954;border:0;border-radius:6px;color:white;margin:0 9px 6px 0;padding:8px 9px;cursor:pointer}
+#err{color:#ffc2ad;margin-top:14px}summary{cursor:pointer;color:#d3dbef;padding:7px 0}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#e1fdf9;color:#082121;padding:13px 20px;border-radius:10px;z-index:20;box-shadow:0 4px 28px #0005;font-size:.94rem}
+#toast:empty{display:none}
+#deck{position:fixed;inset:0;z-index:15;isolation:isolate;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deckhdr,.decknav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4vw;border-bottom:1px solid var(--line)}
+.decknav{border-top:1px solid var(--line);border-bottom:0;position:relative}
+.progress{position:absolute;top:-2px;left:0;height:3px;background:var(--post);transition:width .25s}
+.pager{display:flex;align-items:center;gap:9px}
+.pager button{width:30px;height:40px;position:relative}
+.pager button:after{content:'';display:block;width:26px;height:5px;border-radius:4px;background:#43526f}
+.pager button[aria-current=true]:after,.pager button:hover:after{background:var(--post)}
+.num{font-size:.93rem;color:#bcc9e1;min-width:4em}
+.slidearea{overflow:auto;display:flex;position:relative;isolation:isolate}
+.slidearea .mesh{height:35%;width:57%;opacity:.56;mask-image:linear-gradient(90deg,transparent,#000 68%)}
+.slide{width:min(88%,1430px);margin:auto;padding:30px 0}
+.slide h2{font-size:clamp(2rem,min(4.4vw,7.4vh),5.4rem);letter-spacing:-.049em;margin:10px 0 16px;max-width:22em}
+.slide .statement{max-width:36em;line-height:1.4;font-size:clamp(1.2rem,min(2vw,3.4vh),2.25rem);color:#cbd8ed;letter-spacing:-.015em;text-wrap:pretty}
+.slide .line{min-height:clamp(58px,8.2vh,98px);font-size:clamp(1rem,1.38vw,1.43rem)}
+.slide .keys{margin:20px 0;font-size:1.1rem}
+.slide .bar{height:clamp(10px,1.3vh,16px)}.slide .bar strong,.slide .diff{font-size:clamp(.94rem,1.25vw,1.35rem)}
+.slide .ticks,.slide .plot{margin-right:68px}
+.slide .axis{font-size:1rem}
+.slide .caution{font-size:1rem;color:#c2cfe6}
+.displaygrid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:6vw;margin:clamp(20px,5vh,70px) 0}
+.displaygrid table{font-size:clamp(1rem,min(1.49vw,2.65vh),1.6rem)}
+.displaygrid th,.displaygrid td{padding:.47em .2em}
+.displaygrid thead{font-size:.93em}
+.bigstats{display:flex;gap:3vw;align-items:center;border-top:1px solid #33415c;padding-top:18px;margin-top:10px}
+.bigstats b{display:block;color:var(--t);font-size:clamp(3rem,min(5.3vw,9.5vh),6.8rem);line-height:1.24;letter-spacing:-.055em}
+.bigstats span{font-size:clamp(1rem,1.38vw,1.5rem);color:var(--sub)}
+.bigstats>div{flex:1}
+.readout{font-size:clamp(1.2rem,min(1.9vw,3.2vh),2.25rem);color:#e3ecff;line-height:1.4;letter-spacing:-.014em;max-width:53em;border-left:3px solid var(--post);padding-left:1em}
+.readout b{font-weight:580;color:var(--post)}
+.endnotes{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin:5vh 0}
+.endnotes p{font-size:clamp(1.15rem,1.75vw,2rem);line-height:1.5;color:#d3ddf0}.endnotes h3{margin:0 0 1rem;font-size:clamp(1.4rem,2.5vw,2.7rem);color:var(--post);letter-spacing:-.035em}
+@media(min-width:1051px) and (max-height:810px){
+.nav{height:64px}.intro{padding:25px 0 30px}.intro h1{font-size:3.2rem}.intro p{font-size:1rem;max-width:68%}
+.mainpanel{padding-top:19px}.keys{margin:10px 0 15px}.line{min-height:61px}.chartfoot{min-height:50px}.caution{margin-top:15px}
+.deckhdr,.decknav{padding-block:9px}.slide{padding:14px 0}.slide .keys{margin:12px 0}
+}
+@media(max-width:1100px){
+:root{--gutter:4vw;--gap:14px;--cols:minmax(230px,29%) minmax(0,1fr) 116px 18px}
+.school{font-size:.84rem;margin-left:4px;padding-left:14px}
+.intro p{max-width:56%}.line{font-size:.95rem}.topic{gap:10px}.tile{width:34px;height:34px}
+.keys{font-size:.87rem;gap:14px}.help{padding-left:14px}.legends{gap:14px}.chartfoot{font-size:.84rem}
+}
+@media(max-width:900px){
+:root{--cols:210px minmax(0,1fr) 98px 16px;--gap:12px}
+.school{display:none}.nav .actions{gap:8px}.nav .btn{padding:0 13px}
+.intro p{max-width:62%}.mesh{width:60%}
+.head{gap:12px}.head h2{font-size:1.28rem}.switch button{padding:0 10px;font-size:.86rem}
+.diff{font-size:.85rem;padding:5px 7px}.keys{margin:19px 0 15px}
+.bar strong{font-size:.85rem;left:calc(100% + 7px)}.plot,.ticks{margin-right:43px}
+.help{padding-left:0;border:0;flex-basis:100%}
+.chartfoot{flex-wrap:wrap;gap:2px;padding:12px 0}.mainpanel{--px:20px}
+.slide .tile{display:none}.slide .line{font-size:1rem}.displaygrid{gap:4vw}.bigstats{gap:16px}
+}
+@media(max-width:760px){
+:root{--gutter:5vw;--gap:8px}
+.nav{height:66px;gap:8px}.nav .btn{font-size:.89rem;padding:0 11px;min-height:39px}
+.nav .bare{padding:0 8px}.nav .secondary span,.nav .bare span{display:none}
+.nav .secondary svg,.nav .bare svg{width:19px;height:19px}
+.nav .actions{gap:6px}.brand{font-size:1.12rem;gap:7px}.brand svg{width:29px}
+.mesh{width:85%;opacity:.45;mask-image:linear-gradient(90deg,transparent 5%,#000 98%)}
+.intro{padding:31px 0 30px}.intro p{max-width:85%;font-size:1rem;text-shadow:0 1px 5px #060e20}.intro h1{font-size:clamp(2.1rem,7.8vw,3.3rem);margin:10px 0}.kicker{font-size:.76rem;gap:9px}
+.mainpanel{padding-top:19px;--px:18px;border-radius:15px}
+.head h2{font-size:1.4rem}.head{flex-direction:column;align-items:stretch;gap:15px}
+.switch button{flex:1;padding:0 6px;font-size:.86rem;white-space:nowrap}.switch button svg{display:none}
+.keys{gap:9px;margin:15px 0 12px}.legends{gap:8px 16px}.swatch{gap:6px}.help{font-size:.875rem}
+.axis{display:flex;justify-content:space-between;font-size:.815rem;padding:0}.ticks{display:none}
+.line,.slide .line{grid-template-columns:1fr auto 13px;padding:14px 0;gap:11px 8px;font-size:.96rem}
+.line:before{inset:2px -9px}.topic{gap:8px}.tile{background:none;width:21px;height:24px}.tile svg{width:19px;height:19px}
+.plot,.slide .plot{grid-column:1/-1;grid-row:2;padding:3px 0;gap:11px;margin-right:44px}
+.bar,.slide .bar{height:9px}.bar strong,.slide .bar strong{font-size:.82rem}
+.diff,.slide .diff{grid-column:2;grid-row:1;font-size:.82rem}
+.chev{grid-column:3;grid-row:1;width:17px}.dist .topic{grid-column:1/3}
+.dist .stacks{grid-column:1/-1;grid-row:2;padding:0}.stackrow{gap:6px;font-size:.84rem}.stackn{width:4em}
+.chartfoot .link{margin-top:2px}.chartfoot span{align-items:flex-start}.chartfoot svg{margin-top:2px}
+.notes,.displaygrid,.endnotes,.filegrid{grid-template-columns:1fr;gap:24px}
+.content{padding:18px}.modalhead{padding:14px 16px}.modalhead h2{font-size:1.2rem}
+.detailstat{gap:9px}.detailstat .pre{padding-right:10px}.detailstat .mini{font-size:.82rem}.detailstat b{font-size:1.3rem}
+table{font-size:.88rem}.qtext{font-size:1.08rem}.notes{margin-top:18px}
+#toast{width:90%}.deckhdr,.decknav{padding:9px 4vw}.deckhdr .actions{gap:5px}
+.slide{width:90%;padding:24px 0}.slide .keys{font-size:.94rem}.slide .statement{font-size:1.1rem}
+.slide .line{padding:9px 0;gap:7px}.pager{gap:0}.pager button{width:22px}.pager button:after{width:16px}
+.decknav .btn,.deckhdr .btn{font-size:.86rem;min-height:38px;padding:0 10px}
+.num{display:none}.displaygrid{margin:21px 0}.bigstats b{font-size:2.7rem}.bigstats{margin-top:5px}
+.displaygrid td,.displaygrid th{font-size:.9rem}.slide h2{font-size:2rem}.readout{font-size:1.1rem}
+footer{flex-wrap:wrap}
+}
+@media(max-width:449px){
+.wrap{width:93%}.intro,.nav{padding-inline:5px}.intro p{max-width:100%;font-size:.96rem}
+.brand{font-size:1.02rem;gap:5px}.brand svg{width:24px}.mainpanel{--px:14px}
+.nav .btn{padding:0 9px}.nav .bare{padding:0 6px}.nav .btn.primary{gap:6px}.nav .actions{gap:5px}
+.switch{gap:0;padding:3px}.switch button{font-size:.81rem;padding:0 4px}
+.keys{font-size:.82rem}.legends{gap:9px}.distkey{font-size:.81rem}
+.topic{font-size:.9rem}.tile{display:none}.detailstat .diff{margin:0}.intro h1{font-size:2.12rem}.slide .line .topic{font-size:.88rem}
+td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px}.content .actions{gap:8px}
+}
+@media(max-width:370px){.nav .btn.primary svg,.pager{display:none}.num{display:block;min-width:0}.switch button{font-size:.75rem;padding:0 2px}.legends{font-size:.77rem}.intro h1{font-size:1.9rem}.keys .help{font-size:.81rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions,.chartfoot,.chev,dialog,#deck,#toast,footer,.switch{display:none!important}.wrap{width:96%}.intro{padding-block:20px}.notes,.mainpanel{break-inside:avoid}body{overflow:visible!important}.nav{height:55px}.line{min-height:60px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap between nav">
+  <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#aa9aff" d="M1 30 9 12h7L8 30z"/><path fill="#54dfcc" d="M11 30 22 5h7L18 30z"/><path fill="#54dfcc" d="m21 30 6.2-14h7L28 30z"/></svg>Survey Lab<span class="school">St. Petersburg College</span></div>
+  <div class="actions">
+   <button class="btn bare" data-act="method" aria-label="Methodology" title="Methodology"><span>Methodology</span></button>
+   <button class="btn secondary" data-act="import" aria-label="Import data" title="Import new survey data"><span>Import data</span></button>
+   <button class="btn primary" data-act="present">Present</button>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section class="mast">
+  <canvas class="mesh" aria-hidden="true"></canvas>
+  <div class="wrap intro">
+   <div class="kicker">ESC1000C <i>/</i> Earth Science</div>
+   <h1>Student AI literacy</h1>
+   <p>How students rated their knowledge of AI and comfort using it before and after the learning sequence.</p>
+  </div>
+ </section>
+ <div class="wrap">
+  <section class="mainpanel" aria-labelledby="survey">
+   <div class="between head"><h2 id="survey">Survey comparison</h2>
+    <div class="switch" role="group" aria-label="Compare surveys by">
+     <button data-mode="agreement" aria-pressed="true">Agreement</button>
+     <button data-mode="mean" aria-pressed="false">Mean score</button>
+     <button data-mode="distribution" aria-pressed="false">Distribution</button>
+    </div>
+   </div>
+   <div id="chart"></div>
+   <div class="between chartfoot"><span id="hint"></span><button class="link" data-act="export">Export summary</button></div>
+  </section>
+  <div class="caution" id="caution"></div>
+  <section class="insights" aria-labelledby="standout"><h2 id="standout">What the percentages can hide</h2><div class="notes" id="notes"></div></section>
+  <footer class="between"><span id="source"></span><div class="actions"><button class="link" data-act="save">Save offline copy</button></div></footer>
+ </div>
+</main>
+<section id="deck" role="region" aria-label="Survey presentation" hidden>
+ <div class="deckhdr"><div class="brand" id="deckbrand"></div><div class="actions"><button class="iconbtn" id="full" data-act="full" aria-label="Toggle fullscreen" title="Toggle fullscreen"></button><button class="btn" data-act="exit">Exit</button></div></div>
+ <div class="slidearea" id="area"><canvas class="mesh" aria-hidden="true"></canvas><article class="slide" id="slide" aria-live="polite"></article></div>
+ <nav class="decknav" aria-label="Presentation controls"><div class="progress"></div><button class="btn" data-act="prev" aria-keyshortcuts="ArrowLeft" title="Previous slide (left arrow)">Previous</button><div class="pager"></div><div class="actions"><span class="num"></span><button class="btn primary" data-act="next" aria-keyshortcuts="ArrowRight" title="Next slide (right arrow)">Next</button></div></nav>
+</section>
+<dialog id="modal" aria-labelledby="dialogtitle"><div class="modalhead between"><h2 id="dialogtitle"></h2><button class="iconbtn" data-act="close" aria-label="Close"></button></div><div id="body" class="content"></div></dialog>
+<div id="toast" role="status"></div><div class="sr" role="status" id="status"></div>
+<script type="application/json" id="initial">{"pre":{"total":8,"usable":8,"items":[[0,0,4,4,0],[0,4,0,4,0],[0,1,4,3,0],[0,1,2,5,0],[0,1,1,6,0]]},"post":{"total":6,"usable":4,"items":[[0,0,2,2,0],[0,0,2,2,0],[0,1,0,3,0],[0,0,1,3,0],[0,0,0,3,1]]}}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const shapes={
+ method:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
+ import:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+ present:'<rect x="3" y="3.5" width="18" height="13" rx="2"/><path d="m8 21 4-4.5 4 4.5M10.5 7.3l4 2.7-4 2.7z" fill="currentColor" stroke-width="1.1"/>',
+ agreement:'<path d="M4 5v14M8 6h8M8 12h13M8 18h5" stroke-width="2.3"/>',
+ mean:'<path d="M5 19V9m7 10V4m7 15v-7" stroke-width="2.6"/>',
+ distribution:'<rect x="2.5" y="5" width="19" height="5" rx="1"/><rect x="2.5" y="14" width="19" height="5" rx="1"/><path d="M9 5v5m5 4v5"/>',
+ export:'<path d="M12 3v13m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+ hand:'<path d="M6 11a5 5 0 1 1 9-3m-5 7V7a1.5 1.5 0 1 1 3 0v5l2.5.4c4.7.8 5.5 2 4.6 5l-1.2 4.1H10L5.6 16a1.6 1.6 0 0 1 2.3-2.2L10 15z"/>',
+ course:'<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/>',
+ comfort:'<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9h.1m5.8 0h.1" stroke-width="2"/>',
+ prompts:'<path d="M13 4H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1v3l5-3h8a2 2 0 0 0 2-2v-5M7 10h5m-5 4h8m3-12 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+ citing:'<path d="M5 6h5v6c0 4-2 6-6 7v-3q3-1 3-4H4V7a1 1 0 0 1 1-1zm10 0h5v6c0 4-2 6-6 7v-3q3-1 3-4h-3V7a1 1 0 0 1 1-1z"/>',
+ checking:'<path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z"/><path d="m8.5 12 2.5 2.5 5-5"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',exit:'<path d="m6 6 12 12M6 18 18 6"/>',
+ full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+ sort:'<path d="M3 6h18M3 12h12M3 18h6"/>',sortup:'<path d="M3 6h6M3 12h12M3 18h18"/>'
+};
+function icon(name,cl=''){return '<svg viewBox="0 0 24 24" class="'+cl+'" aria-hidden="true">'+shapes[name]+'</svg>'}
+const topics=[
+ {key:'course',name:'Using AI for coursework',q:'I have used generative AI to research topics or to study for my classes at SPC.',short:'Coursework'},
+ {key:'comfort',name:'Comfort using AI',q:'I feel comfortable using AI to generate information.',short:'Comfort'},
+ {key:'prompts',name:'Writing effective prompts',q:'I am confident in my ability to write effective prompts for generative AI.',short:'Prompting'},
+ {key:'citing',name:'Citing AI in research',q:'I understand how to reference AI in research.',short:'Citation'},
+ {key:'checking',name:'Checking AI accuracy',q:'I understand how to check if the information AI has given me is accurate.',short:'Verification'}
+];
+const scale=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+const standard=JSON.parse($('#initial').textContent);
+let model=standard,mode='agreement',sort='desc',page=0,returnFocus,fullscreenOwned=false;
+const modal=$('#modal'), deck=$('#deck'), order=[2,4,3,1,0];
+const sum=arr=>arr.reduce((a,b)=>a+b,0);
+function measure(a){
+ const n=sum(a),yes=a[3]+a[4],no=a[0]+a[1];
+ return {a,n,yes,no,agreement:100*yes/n,mean:sum(a.map((v,j)=>v*(j+1)))/n};
+}
+function item(i){return {i,...topics[i],pre:measure(model.pre.items[i]),post:measure(model.post.items[i])}}
+const dec=(x,d=1)=>Number(x.toFixed(d)).toString();
+const pct=x=>dec(x)+'%';
+function fmt(x,m){return m==='mean'?x.toFixed(2):pct(x)}
+function delta(r,m='agreement'){return r.post[m]-r.pre[m]}
+function diff(r,m='agreement'){
+ const d=delta(r,m),abs=Math.abs(d),small=abs>1e-9&&abs<(m==='mean'?.005:.05);
+ const label=(small?'&lt;':'')+(m==='mean'?(small?'0.01':abs.toFixed(2)):(small?'0.1':dec(abs))+' pp');
+ return '<span class="diff '+(abs<1e-9?'equal':d<0?'down':'')+'">'+(abs<1e-9?'':d<0?'−':'+')+label+'</span>';
+}
+function swatch(label,color,n){return '<span class="swatch"><b style="--c:var(--'+color+')"></b>'+label+(n===undefined?'':' <small>(n = '+n+')</small>')+'</span>'}
+function legend(m){
+ if(m==='distribution')return '<div class="keys"><div class="legends distkey">'+scale.map((s,i)=>swatch(s,'tone'+(i+1))).join('')+'</div></div>';
+ const ns=['pre','post'].map(w=>{const sizes=model[w].items.map(sum);return Math.min(...sizes)===Math.max(...sizes)?sizes[0]:Math.min(...sizes)+'–'+Math.max(...sizes)});
+ return '<div class="keys"><div class="legends">'+swatch('Pre-survey','pre',ns[0])+swatch('Post-survey','post',ns[1])+'</div><span class="help">'+(m==='mean'?'Average rating from 1 (strongly disagree) to 5 (strongly agree).':'Share who chose Agree or Strongly agree.')+'</span></div>';
+}
+function stacked(r){
+ return '<span class="stacks">'+['pre','post'].map((w,k)=>{
+ const {n,a}=r[w];
+ return '<span class="stackrow"><span>'+(k?'Post':'Pre')+'</span><span class="segments">'+a.map((v,i)=>{
+ const rate=100*v/n;
+ return v?'<span class="segment" style="--c:var(--tone'+(i+1)+');width:'+rate+'%" title="'+scale[i]+' · '+v+' of '+n+' ('+pct(rate)+')">'+(rate>=14?pct(rate):'')+'</span>':'';
+ }).join('')+'</span><span class="stackn">n = '+n+'</span></span>'
+ }).join('')+'</span>';
+}
+function bars(r,m){
+ let s='<span class="plot">'+[0,25,50,75,100].map(x=>'<span class="rule '+(!x?'first':'')+'" style="left:'+x+'%"></span>').join('');
+ for(const w of ['pre','post']){
+ const a=r[w],width=m==='mean'?25*(a.mean-1):a.agreement;
+ s+='<span class="bar '+w+'" style="--w:'+width+'%" title="'+(m==='mean'?'Mean of '+a.n+' responses':a.yes+' of '+a.n+' agreed')+'"><strong>'+fmt(a[m],m)+'</strong></span>';
+ }
+ return s+'</span>'+diff(r,m);
+}
+function readable(r,m){
+ let words=r.name+'. ';
+ for(const k of ['pre','post']){
+ const a=r[k];words+=k+'-survey, '+a.n+' responses. ';
+ if(m==='distribution')words+=scale.map((s,i)=>s+' '+a.a[i]).join(', ')+'. ';
+ else words+=m==='agreement'?a.yes+' agreed, '+pct(a.agreement)+'. ':'Mean '+fmt(a.mean,m)+'. ';
+ }
+ return words+'Open question details.';
+}
+function comparison(m,presenting=false){
+ const dist=m==='distribution',mean=m==='mean',metric=dist?'agreement':m;
+ let rows=order.map(item);
+ if(!presenting){
+ if(sort==='survey')rows.sort((a,b)=>a.i-b.i);
+ else rows.sort((a,b)=>(delta(b,metric)-delta(a,metric))*(sort==='desc'?1:-1));
+ }
+ const grid=mean?['1','2','3','4','5']:['0%','25%','50%','75%','100%'];
+ const control=presenting?'Change':'<button data-act="sort" title="Change the row order" aria-label="Change sort order. Current order is '+(sort==='survey'?'survey order':sort==='desc'?'largest difference first':'smallest difference first')+'">Change '+icon(sort==='asc'?'sortup':'sort')+'</button>';
+ const axis='<div class="axis"><span>Survey topic</span>'+(dist?'<span class="axisnote">Response breakdown</span>':'<span class="ticks" aria-hidden="true">'+grid.map((t,i)=>'<span style="left:'+i*25+'%">'+t+'</span>').join('')+'</span><span class="deltahead">'+control+'</span>')+'</div>';
+ return legend(m)+axis+rows.map(r=>'<button class="line '+(dist?'dist':'')+'" '+(presenting?'data-page="'+(order.indexOf(r.i)+1)+'"':'data-topic="'+r.i+'"')+' aria-label="'+(presenting?'Go to slide for '+r.name:readable(r,m))+'"><span class="topic"><span class="tile">'+icon(r.key)+'</span>'+r.name+'</span>'+(dist?stacked(r):bars(r,m))+icon('chev','chev')+'</button>').join('');
+}
+function tables(r){
+ return '<table><caption class="sr">Counts and percentages for '+r.name+'</caption><thead><tr><th scope="col">Response</th><th scope="col">Pre (n = '+r.pre.n+')</th><th scope="col">Post (n = '+r.post.n+')</th></tr></thead><tbody>'+scale.map((label,i)=>'<tr><th scope="row">'+swatch(label,'tone'+(i+1))+'</th>'+[r.pre,r.post].map(x=>'<td>'+x.a[i]+' <small>('+pct(100*x.a[i]/x.n)+')</small></td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function insight(r){
+ const a=r.pre,b=r.post;
+ if(a.yes===b.yes&&a.n!==b.n&&a.yes)return 'The same number agreed in each survey ('+a.yes+' of '+a.n+' before and '+b.yes+' of '+b.n+' after). The different group sizes explain the change in percentage.';
+ if(Math.abs(delta(r))<1e-9&&Math.abs(a.no/a.n-b.no/b.n)>1e-9)
+ return 'Agreement held at '+pct(a.agreement)+'. Disagreement went from '+a.no+' of '+a.n+' before to '+b.no+' of '+b.n+' after. The rest chose Neutral.';
+ if(b.yes===b.n)return 'All '+b.n+' post-survey responses were positive, compared with '+a.yes+' of '+a.n+' before. A performance task could test how closely those ratings match students’ skills.';
+ if(Math.abs(delta(r))<1e-9)return 'The same share agreed in both surveys ('+a.yes+' of '+a.n+' before and '+b.yes+' of '+b.n+' after). '+(r.i===0?'This item measures reported use. It does not measure how often students used AI or how well they used it.':'The two groups may include different students.');
+ return 'Agreement '+(delta(r)>0?'rose':'fell')+' from '+a.yes+' of '+a.n+' to '+b.yes+' of '+b.n+'. The mean rating was '+a.mean.toFixed(2)+' before and '+b.mean.toFixed(2)+' after on the five-point scale.';
+}
+const comfortQuestion='What might help a student who feels unsure about using AI in class?';
+const accuracyTask='Give students an AI-generated salary claim and ask them to check it against a primary source.';
+function render(){
+ $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+ $('#chart').innerHTML=comparison(mode);
+ $('#hint').innerHTML=icon('hand')+'Select a topic to see the question and response counts.'+(mode==='agreement'?' Change is in percentage points (pp).':'');
+ $('#caution').innerHTML=icon('method')+'<span>These are self-ratings from two groups of responses. The surveys cannot be matched by student, so individual growth is unknown.</span>';
+ const left=item(2),right=item(1);
+ $('#notes').innerHTML=[left,right].map(r=>'<article class="note"><h3>'+r.name+'</h3><p>'+insight(r)+'</p><button class="link" data-topic="'+r.i+'">View '+(r.i===2?'prompting':'comfort')+' responses</button></article>').join('');
+ $('#source').textContent=(model===standard?'ESC1000C survey':'Imported survey')+' · '+model.pre.usable+' pre-surveys and '+model.post.usable+' post-surveys with AI ratings';
+}
+function openDialog(title,body){
+ $('#dialogtitle').textContent=title;$('#body').innerHTML=body;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;modal.querySelector('[data-act=close]').focus({preventScroll:true});
+}
+function detail(i){
+ const r=item(i);
+ openDialog(r.name,'<blockquote class="qtext">“'+r.q+'”</blockquote><div class="detailstat">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span class="mini">'+(j?'Post':'Pre')+' agreement</span><b>'+pct(r[w].agreement)+'</b> <span>('+r[w].yes+'/'+r[w].n+')</span></div>').join('')+diff(r)+'</div>'+tables(r)+'<p class="mini" style="margin-top:14px">Mean rating (1–5) &nbsp; Pre '+r.pre.mean.toFixed(2)+' &nbsp;·&nbsp; Post '+r.post.mean.toFixed(2)+' &nbsp;·&nbsp; pp = percentage points</p><div class="explain">'+insight(r)+'</div><div class="actions"><button class="btn" data-topic="'+order[(order.indexOf(i)+4)%5]+'">Previous topic</button><button class="btn primary" data-topic="'+order[(order.indexOf(i)+1)%5]+'">Next topic</button></div>');
+}
+function methodology(){
+ const pre=model.pre,post=model.post;
+ openDialog('How to read the survey','<h3>Which responses count?</h3><p>Students rated five statements about AI before and after the learning sequence. Each submission with at least one valid AI rating counts once. Only the five AI items are used.</p>'+
+ '<table style="margin:12px 0"><thead><tr><th scope="col">Submissions</th><th scope="col">Pre</th><th scope="col">Post</th></tr></thead><tbody><tr><th scope="row">Total</th><td>'+pre.total+'</td><td>'+post.total+'</td></tr><tr><th scope="row">No AI answers</th><td>'+(pre.total-pre.usable)+'</td><td>'+(post.total-post.usable)+'</td></tr><tr><th scope="row">Included</th><td>'+pre.usable+'</td><td>'+post.usable+'</td></tr></tbody></table>'+
+ '<p>Blank answers are excluded separately for each question. The letter <strong>n</strong> means the number of valid responses. Each row is a submission, so repeat attempts should be removed before import.</p>'+
+ '<h3>What do the charts show?</h3><p><strong>Agreement</strong> is the percentage of valid responses marked Agree or Strongly agree. Change is the post percentage minus the pre percentage, in percentage points (pp).</p>'+
+ '<p style="margin-top:10px"><strong>Mean score</strong> assigns 1 to Strongly disagree, 2 to Disagree, 3 to Neutral, 4 to Agree and 5 to Strongly agree. Averaging assumes equal distances between choices. The bars start at 1, the lowest possible score.</p>'+
+ '<p style="margin-top:10px"><strong>Distribution</strong> shows how responses split across all five options. Open a topic for exact counts. Calculations use unrounded values, so displayed totals or differences may vary slightly.</p>'+
+ '<h3>What can we conclude?</h3><p>These are descriptive, unpaired comparisons. Changes could reflect who responded. Self-reported confidence and knowledge cannot establish proficiency or show that instruction caused a change.</p>'+
+ '<div class="explain">For the prompting question, one post-survey response represents '+pct(100/item(2).post.n)+' of that group. Consider the counts alongside the percentages.</div>');
+}
+const slideTitles=['Overview',...order.map(i=>topics[i].name),'Discussion'];
+function showSlide(num){
+ page=Math.max(0,Math.min(6,num));
+ let html='<div class="kicker">ESC1000C <i>/</i> '+(page===0?'Survey overview':page===6?'Discussion':'Student AI literacy')+'</div>';
+ if(!page){
+ html+='<h2>Student AI literacy</h2>'+comparison('agreement',true)+'<p class="caution">Unmatched self-ratings before and after the learning sequence. Change is in percentage points (pp).</p>';
+ }else if(page<6){
+ const r=item(order[page-1]);
+ html+='<h2>'+r.name+'</h2><blockquote class="statement">“'+r.q+'”</blockquote><div class="displaygrid"><div><h3>Agree or strongly agree</h3><div class="bigstats">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span>'+(j?'Post':'Pre')+'-survey</span><b>'+pct(r[w].agreement)+'</b><span>'+r[w].yes+' of '+r[w].n+'</span></div>').join('')+'</div></div>'+tables(r)+'</div><p class="readout">'+insight(r)+'</p>';
+ }else{
+ const r=item(4),c=item(1);
+ html+='<h2>How would we check for learning?</h2><div class="endnotes"><div><h3>Comfort with AI</h3><p>'+c.post.yes+' of '+c.post.n+' post-survey responses indicated comfort using AI to generate information.</p><p style="margin-top:1em">'+comfortQuestion+'</p></div><div><h3>Checking accuracy</h3><p>'+r.post.yes+' of '+r.post.n+' post-survey responses indicated knowing how to check AI output.</p><p style="margin-top:1em">'+accuracyTask+'</p></div></div><p class="readout"><b>For discussion</b> &nbsp; What evidence would convince you that a student can verify a claim independently?</p>';
+ }
+ $('#slide').innerHTML=html;$('#area').scrollTop=0;
+ $('#deck .progress').style.width=100*(page+1)/7+'%';
+ $$('.pager button').forEach((b,i)=>b.setAttribute('aria-current',String(i===page)));
+ $('#deck .num').textContent=(page+1)+' / 7';
+ $('[data-act=prev]').disabled=page===0;
+ $('[data-act=next]').textContent=page===6?'Finish':'Next';
+}
+function present(){
+ returnFocus=document.activeElement;
+ deck.hidden=false;document.body.classList.add('showing');
+ $('#main').inert=true;$('.top').inert=true;
+ showSlide(0);$('[data-act=next]').focus({preventScroll:true});
+}
+function end(){
+ if(fullscreenOwned&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ fullscreenOwned=false;deck.hidden=true;document.body.classList.remove('showing');$('#main').inert=false;$('.top').inert=false;
+ (returnFocus||$('[data-act=present]')).focus({preventScroll:true});
+}
+async function fullscreen(){
+ try{if(document.fullscreenElement){await document.exitFullscreen();fullscreenOwned=false}
+ else{await document.documentElement.requestFullscreen();fullscreenOwned=true}}
+ catch{toast('Fullscreen is unavailable here. Open the standalone page to use it.')}
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fullscreenOwned=false});
+document.addEventListener('keydown',e=>{
+ if(deck.hidden||modal.open||e.metaKey||e.altKey||e.ctrlKey)return;
+ const step={ArrowLeft:-1,PageUp:-1,ArrowRight:1,PageDown:1}[e.key];
+ if(e.key==='Escape'){end();return}
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();showSlide(e.key==='Home'?0:6);return}
+ if(step){e.preventDefault();showSlide(page+step)}
+});
+let timeout;
+function toast(t){clearTimeout(timeout);$('#toast').textContent=t;timeout=setTimeout(()=>$('#toast').textContent='',4400)}
+// Parse delimited text including embedded newlines, escaped quotes and trailing empty fields.
+function parseCSV(source){
+ const text=source.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');
+ const first=text.split('\n',1)[0];
+ const sep=[',','\t',';'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const rows=[];let row=[],field='',inside=false;
+ for(let j=0;j<text.length;j++){
+ const ch=text[j];
+ if(inside){
+ if(ch!=='"')field+=ch;
+ else if(text[j+1]==='"'){field+='"';j++}else inside=false;
+ }else if(ch==='"'&&!field){inside=true}
+ else if(ch===sep||ch==='\n'){
+ row.push(field.trim());field='';if(ch==='\n'){if(row.some(Boolean))rows.push(row);row=[]}
+ }else field+=ch;
+ }
+ if(inside)throw Error('A quoted field is incomplete. Export the sheet as CSV again.');
+ row.push(field.trim());if(row.some(Boolean))rows.push(row);
+ if(rows.length<2)throw Error('Include a header and at least one response.');
+ return rows;
+}
+function norm(t){return String(t).toLowerCase().replace(/<[^>]+>/g,' ').replace(/&nbsp;|[^a-z0-9]+/g,' ').trim()}
+function aggregate(text){
+ const [hdr,...rows]=parseCSV(text),names=hdr.map(norm);
+ const columns=topics.map(topic=>{
+ const valid=[topic.q,topic.name,topic.short].map(norm);
+ const indexes=names.map((n,i)=>valid.includes(n)?i:-1).filter(i=>i>=0);
+ if(!indexes.length)throw Error('Missing the “'+topic.short+'” column. Use the original Canvas headings or the CSV template.');
+ if(indexes.length>1)throw Error('More than one column matches “'+topic.short+'”. Keep one column per question.');
+ return indexes[0];
+ });
+ const out={total:rows.length,usable:0,items:topics.map(()=>[0,0,0,0,0])};
+ const levels=scale.map(norm);
+ rows.forEach((row,j)=>{
+ if(row.length!==hdr.length)throw Error('Record '+(j+2)+' has a different number of columns than the header.');
+ let found=false;
+ columns.forEach((c,i)=>{
+ const v=row[c].trim();if(!v)return;
+ const grade=/^[1-5](?:\.0+)?$/.test(v)?Number(v)-1:levels.indexOf(norm(v));
+ if(grade<0)throw Error('Check '+topics[i].short+' in record '+(j+2)+'. Use a 1–5 rating, a Likert label or a blank.');
+ out.items[i][grade]++;found=true;
+ });
+ if(found)out.usable++;
+ });
+ out.items.forEach((a,i)=>{if(!sum(a))throw Error('No usable ratings for '+topics[i].short+'.')});
+ return out;
+}
+function importUI(){
+ openDialog('Import survey data','<p>Choose the full pre- and post-survey exports for this group. The new results replace the current charts for this session. Files stay in your browser.</p>'+
+ '<div class="filegrid"><label class="filebox pre"><b>Pre-survey CSV</b><input type="file" id="preFile" accept=".csv,.tsv,text/csv"></label><label class="filebox post"><b>Post-survey CSV</b><input type="file" id="postFile" accept=".csv,.tsv,text/csv"></label></div>'+
+ '<details><summary>File format and Google Sheets</summary><p>Use the original Canvas survey exports or download the template below. For Google Sheets, use one tab per survey and download each tab as a CSV file. Keep the column headings. Use one row per submission.</p><p style="margin-top:10px">Enter ratings as 1–5 or as Strongly disagree, Disagree, Neutral, Agree or Strongly agree. Leave missing ratings blank. The app reads only the five AI questions.</p><button class="link" data-act="template">'+icon('export')+'Download CSV template</button></details>'+
+ '<div class="explain">To keep updated results, choose <strong>Save offline copy</strong> at the bottom of the page. The copy contains only summary counts. Reloading this page restores the original results.</div><p role="alert" id="err"></p>'+
+ '<div class="actions">'+(model!==standard?'<button class="btn" data-act="reset">Restore original data</button>':'')+'<button class="btn primary" data-act="apply">Update charts</button></div>');
+}
+async function applyFiles(){
+ const warning=$('#err'),apply=$('[data-act=apply]');
+ warning.textContent='';apply.disabled=true;
+ try{
+ const pair=['pre','post'].map(k=>$('#'+k+'File').files[0]);
+ if(pair.some(f=>!f))throw Error('Choose a pre-survey file and a post-survey file.');
+ if(pair.some(f=>!(/\.(csv|tsv)$/i.test(f.name))))throw Error('Use CSV or TSV exports. Export Excel workbooks as CSV first.');
+ const input=await Promise.all(pair.map(f=>f.text()));
+ if(input[0]===input[1])throw Error('The two files are identical. Check that you selected different survey exports.');
+ const clean=input.map((str,j)=>{try{return aggregate(str)}catch(e){throw Error((j?'Post':'Pre')+'-survey — '+e.message)}});
+ if(!modal.open||!warning.isConnected)return;
+ model={pre:clean[0],post:clean[1]};sort='desc';render();modal.close();
+ toast('Updated with '+model.pre.usable+' pre-surveys and '+model.post.usable+' post-surveys.');
+ }catch(e){warning.textContent=e.message}
+ finally{apply.disabled=false}
+}
+function download(name,content,type='text/csv;charset=utf-8'){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportSummary(){
+ const rows=[['Topic','Question','Survey','All submissions','Submissions with AI ratings','Valid answers',...scale,'Agree or strongly agree (count)','Agreement (%)','Mean (1-5)','Post minus pre (percentage points)','Post minus pre (mean)']];
+ topics.forEach((_,i)=>{const r=item(i);for(const w of ['pre','post']){
+ const a=r[w];rows.push([r.name,r.q,w,model[w].total,model[w].usable,a.n,...a.a,a.yes,a.agreement.toFixed(2),a.mean.toFixed(3),w==='post'?delta(r).toFixed(2):'',w==='post'?delta(r,'mean').toFixed(3):'']);
+ }});
+ download('AI-survey-summary.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'));
+}
+// Capture only the initial HTML. Later file names and imported text are never serialized.
+const snapshot=document.documentElement.cloneNode(true);
+function saveCopy(){
+ const template=snapshot.cloneNode(true);
+ template.querySelector('#initial').textContent=JSON.stringify(model);
+ download('Student-AI-Literacy.html','<!doctype html>\n'+template.outerHTML,'text/html;charset=utf-8');
+}
+const actions={
+ method:methodology,import:importUI,present,close:()=>modal.close(),export:exportSummary,save:saveCopy,
+ template:()=>download('AI-survey-template.csv',topics.map(t=>t.short).join(',')+'\r\n'),
+ reset:()=>{model=standard;render();modal.close();toast('Original survey restored.')},apply:applyFiles,
+ sort:()=>{sort=sort==='desc'?'asc':sort==='asc'?'survey':'desc';render();$('[data-act=sort]').focus({preventScroll:true});$('#status').textContent=sort==='survey'?'Survey order.':sort==='asc'?'Smallest change first.':'Largest change first.'},
+ exit:end,full:fullscreen,prev:()=>showSlide(page-1),next:()=>page===6?end():showSlide(page+1)
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset;
+ if(d.act&&actions[d.act])actions[d.act]();
+ else if(d.mode){mode=d.mode;render();$('#status').textContent='Showing '+b.textContent+' by topic.'}
+ else if(d.topic!==undefined)detail(Number(d.topic));
+ else if(d.page!==undefined){showSlide(Number(d.page));if(!b.isConnected)$('[data-act=next]').focus({preventScroll:true})}
+});
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+$$('[data-act],[data-mode]').forEach(b=>{
+ const k=b.dataset.mode||b.dataset.act;
+ if(shapes[k]||k==='save')b.insertAdjacentHTML('afterbegin',icon(k==='save'?'export':k));
+});
+$('#deckbrand').innerHTML=$('.nav .brand').innerHTML;
+$('.pager').innerHTML=slideTitles.map((s,i)=>'<button data-page="'+i+'" title="'+s+'" aria-label="Slide '+(i+1)+' of 7, '+s+'"></button>').join('');
+if(!document.fullscreenEnabled)$('#full').hidden=true;
+render();
+// Decorative, resolution-independent wave. Only repaints on a resize.
+function wave(canvas){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const ratio=Math.min(2.5,window.devicePixelRatio||1.5);
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ const TAU=2*Math.PI;
+ function aura(x,y,rad,rgb,opacity){
+ const g=ctx.createRadialGradient(x*w,y*h,0,x*w,y*h,rad);
+ g.addColorStop(0,'rgba('+rgb+','+opacity+')');g.addColorStop(1,'rgba('+rgb+',0)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ }
+ aura(.53,.63,h*.84,'13,139,166',.17);aura(.82,.5,h*1.26,'99,68,221',.22);
+ let seed=11;const random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ for(let j=0;j<260;j++){
+ const x=random(),y=random(),s=random();
+ ctx.fillStyle=x<.56?'#6ee6f6':'#b1afff';ctx.globalAlpha=.13+s*.56;
+ ctx.beginPath();ctx.arc(x*w,y*h,.2+Math.pow(s,6)*.95,0,TAU);ctx.fill();
+ }
+ ctx.globalCompositeOperation='lighter';
+ const gradient=ctx.createLinearGradient(0,0,w,0);
+ for(const [t,c] of [[0,'#154483'],[.24,'#268bce'],[.44,'#25e5cf'],[.55,'#4bcbff'],[.68,'#7778ff'],[.82,'#ad77ff'],[1,'#6a60ff']])gradient.addColorStop(t,c);
+ ctx.fillStyle=ctx.strokeStyle=gradient;
+ const surface=(x,v)=>{
+ const a=.5+.5*Math.cos((x-.58)*2.2);
+ return .595+.28*v+.238*Math.sin(9.4*x-1.52+v*1.48)*a+.121*Math.cos(16.7*x-2.1+v*2.35)+.141*Math.sin(x*6.1+1.1-v*2.95);
+ };
+ for(let layer=0;layer<2;layer++){
+ const count=layer?47:28;
+ for(let k=0;k<count;k++){
+ const t=k/(count-1),v=t-.5;
+ const y=x=>layer?surface(x,v):.61+.20*Math.sin(10.1*x+.7+2*v)+.125*Math.cos(6.6*x-2.6*v)+.45*v;
+ ctx.beginPath();
+ for(let x=-.005;x<=1.009;x+=.004)ctx.lineTo(x*w,h*y(x));
+ ctx.lineWidth=layer?.66:.5;
+ ctx.globalAlpha=(layer?.08:.045)+.078*(1-Math.abs(v)*2);ctx.stroke();
+ ctx.beginPath();
+ const step=layer?7:9;
+ for(let u=0;u<w+step*2;u+=step){
+ const x=(u+Math.sin(t*2.7+u/w*6)*8)/w,Y=h*y(x);
+ const rad=layer?.74+.46*Math.pow(Math.cos(9*x+t*2.5),4):.56;
+ ctx.moveTo(x*w+rad,Y);ctx.arc(x*w,Y,rad,0,TAU);
+ }
+ ctx.globalAlpha=layer?.38+.36*Math.pow(Math.cos(4.35*t),2):.33;ctx.fill();
+ }
+ }
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+const watcher=new ResizeObserver(entries=>entries.forEach(e=>wave(e.target)));
+$$('.mesh').forEach(c=>watcher.observe(c));
+</script>
+</body>
+</html>
