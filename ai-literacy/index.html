@@ -32,11 +32,11 @@ h2{font-size:1.55rem;letter-spacing:-.035em;font-weight:640}h3{font-size:1.13rem
 .bare{border-color:transparent;color:#c2cde1;padding:0 12px}
 .iconbtn{border-radius:9px;min-width:40px;height:40px;color:var(--sub)}
 .mast{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 48% 114% at 82% 82%,#151e4b80,transparent)}
-.mesh{position:absolute;z-index:-2;inset:0 0 0 auto;width:64%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.mesh{position:absolute;z-index:-2;inset:0 0 0 auto;width:64%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 4%,#000 36%)}
 .intro{padding:clamp(33px,4.5vh,52px) 0 clamp(35px,4.7vh,54px)}
 .kicker{color:var(--post);font-size:.81rem;font-weight:670;letter-spacing:.135em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .kicker i{font-style:normal;color:#687791;font-weight:400}
-.intro p{color:#c1cde1;line-height:1.48;font-size:clamp(1rem,1.26vw,1.17rem);letter-spacing:-.01em;max-width:min(55%,590px);text-wrap:balance}
+.intro p{color:#c1cde1;line-height:1.48;font-size:clamp(1rem,1.26vw,1.17rem);letter-spacing:-.01em;max-width:min(52%,590px);text-wrap:balance}
 .mainpanel{--px:clamp(22px,2.5vw,36px);padding:26px var(--px) 0;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(120deg,#111b30,#10182b 65%);box-shadow:0 16px 55px #0002;position:relative}
 .head{gap:22px;flex-wrap:wrap}
 .switch{background:#090f20;display:inline-flex;border-radius:11px;border:1px solid #2a3550;padding:4px;gap:3px}
@@ -80,7 +80,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);f
 .stacks{display:grid;gap:8px;flex:auto}.dist .stacks{grid-column:2/4;padding:13px 0}.stackrow{display:flex;align-items:center;gap:10px;font-size:.87rem;color:var(--sub)}
 .stackrow>span:first-child{width:3em;flex:none}.segments{display:flex;width:100%;overflow:hidden;border-radius:4px;background:#222d45;gap:0;height:21px}
 .segment{background:var(--c);color:#091121;text-align:center;line-height:21px;min-width:0;font-size:.81rem;font-weight:680;box-shadow:inset -1px 0 #111c31;overflow:hidden;white-space:nowrap}
-.segment:last-child{box-shadow:none}.stackn{width:5em;flex:none;text-align:right}
+.segment:last-child{box-shadow:none}
+@supports (container-type:inline-size){.segment{container-type:inline-size}@container (max-width:45px){.segment span{display:none}}}.stackn{width:5em;flex:none;text-align:right}
 dialog{background:#111b30;color:var(--text);padding:0;border:1px solid #344361;border-radius:20px;max-height:90dvh;max-width:min(92vw,750px);width:100%;box-shadow:0 24px 100px #0008;overscroll-behavior:contain}
 dialog::backdrop{background:#030817c9;backdrop-filter:blur(6px)}
 body:has(dialog[open]),body.showing{overflow:hidden}
@@ -116,7 +117,7 @@ input::file-selector-button{font:inherit;background:#283954;border:0;border-radi
 .pager button[aria-current=true]:after,.pager button:hover:after{background:var(--post)}
 .num{font-size:.93rem;color:#bcc9e1;min-width:4em}
 .slidearea{overflow:auto;display:flex;position:relative;isolation:isolate}
-.slidearea .mesh{height:35%;width:57%;opacity:.56;mask-image:linear-gradient(90deg,transparent,#000 68%)}
+.slidearea .mesh{height:35%;width:57%;opacity:.56;mask-image:linear-gradient(90deg,transparent 13%,#000 77%)}
 .slide{width:min(88%,1430px);margin:auto;padding:30px 0}
 .slide h2{font-size:clamp(2rem,min(4.4vw,7.4vh),5.4rem);letter-spacing:-.049em;margin:10px 0 16px;max-width:22em}
 .slide .statement{max-width:36em;line-height:1.4;font-size:clamp(1.2rem,min(2vw,3.4vh),2.25rem);color:#cbd8ed;letter-spacing:-.015em;text-wrap:pretty}
@@ -138,9 +139,12 @@ input::file-selector-button{font:inherit;background:#283954;border:0;border-radi
 .readout b{font-weight:580;color:var(--post)}
 .endnotes{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin:5vh 0}
 .endnotes p{font-size:clamp(1.15rem,1.75vw,2rem);line-height:1.5;color:#d3ddf0}.endnotes h3{margin:0 0 1rem;font-size:clamp(1.4rem,2.5vw,2.7rem);color:var(--post);letter-spacing:-.035em}
+@media(min-width:761px) and (max-height:810px){
+.modalhead{padding-block:11px}.content{padding-block:16px}.content .detailstat{margin:14px 0}.content td,.content th{padding-block:7px}.content .actions{margin-top:14px}.content .explain{padding-block:12px;margin-top:14px}
+}
 @media(min-width:1051px) and (max-height:810px){
-.nav{height:64px}.intro{padding:25px 0 30px}.intro h1{font-size:3.2rem}.intro p{font-size:1rem;max-width:68%}
-.mainpanel{padding-top:19px}.keys{margin:10px 0 15px}.line{min-height:61px}.chartfoot{min-height:50px}.caution{margin-top:15px}
+.nav{height:62px}.intro{padding:21px 0 24px}.intro h1{font-size:3.2rem}.intro p{font-size:1rem;max-width:min(52%,555px)}
+.mainpanel{padding-top:19px}.keys{margin:9px 0 12px}.line{min-height:58px}.chartfoot{min-height:48px}.caution{margin-top:15px}
 .deckhdr,.decknav{padding-block:9px}.slide{padding:14px 0}.slide .keys{margin:12px 0}
 }
 @media(max-width:1100px){
@@ -224,7 +228,7 @@ td small{display:block}.content .btn{white-space:normal}.btn{padding-inline:12px
   <div class="wrap intro">
    <div class="kicker">ESC1000C <i>/</i> Earth Science</div>
    <h1>Student AI literacy</h1>
-   <p>How students rated their knowledge of AI and comfort using it before and after the learning sequence.</p>
+   <p>Self-rated AI knowledge and comfort before and after instruction.</p>
   </div>
  </section>
  <div class="wrap">
@@ -311,7 +315,7 @@ function stacked(r){
  const {n,a}=r[w];
  return '<span class="stackrow"><span>'+(k?'Post':'Pre')+'</span><span class="segments">'+a.map((v,i)=>{
  const rate=100*v/n;
- return v?'<span class="segment" style="--c:var(--tone'+(i+1)+');width:'+rate+'%" title="'+scale[i]+' · '+v+' of '+n+' ('+pct(rate)+')">'+(rate>=14?pct(rate):'')+'</span>':'';
+ return v?'<span class="segment" style="--c:var(--tone'+(i+1)+');width:'+rate+'%" title="'+scale[i]+' · '+v+' of '+n+' ('+pct(rate)+')">'+(rate>=10?'<span>'+pct(rate)+'</span>':'')+'</span>':'';
  }).join('')+'</span><span class="stackn">n = '+n+'</span></span>'
  }).join('')+'</span>';
 }
@@ -362,7 +366,7 @@ function render(){
  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
  $('#chart').innerHTML=comparison(mode);
  $('#hint').innerHTML=icon('hand')+'Select a topic to see the question and response counts.'+(mode==='agreement'?' Change is in percentage points (pp).':'');
- $('#caution').innerHTML=icon('method')+'<span>These are self-ratings from two groups of responses. The surveys cannot be matched by student, so individual growth is unknown.</span>';
+ $('#caution').innerHTML=icon('method')+'<span>The surveys compare group self-ratings. Responses cannot be matched by student, so individual growth is unknown.</span>';
  const left=item(2),right=item(1);
  $('#notes').innerHTML=[left,right].map(r=>'<article class="note"><h3>'+r.name+'</h3><p>'+insight(r)+'</p><button class="link" data-topic="'+r.i+'">View '+(r.i===2?'prompting':'comfort')+' responses</button></article>').join('');
  $('#source').textContent=(model===standard?'ESC1000C survey':'Imported survey')+' · '+model.pre.usable+' pre-surveys and '+model.post.usable+' post-surveys with AI ratings';
@@ -398,7 +402,7 @@ function showSlide(num){
  html+='<h2>'+r.name+'</h2><blockquote class="statement">“'+r.q+'”</blockquote><div class="displaygrid"><div><h3>Agree or strongly agree</h3><div class="bigstats">'+['pre','post'].map((w,j)=>'<div class="'+w+'"><span>'+(j?'Post':'Pre')+'-survey</span><b>'+pct(r[w].agreement)+'</b><span>'+r[w].yes+' of '+r[w].n+'</span></div>').join('')+'</div></div>'+tables(r)+'</div><p class="readout">'+insight(r)+'</p>';
  }else{
  const r=item(4),c=item(1);
- html+='<h2>How would we check for learning?</h2><div class="endnotes"><div><h3>Comfort with AI</h3><p>'+c.post.yes+' of '+c.post.n+' post-survey responses indicated comfort using AI to generate information.</p><p style="margin-top:1em">'+comfortQuestion+'</p></div><div><h3>Checking accuracy</h3><p>'+r.post.yes+' of '+r.post.n+' post-survey responses indicated knowing how to check AI output.</p><p style="margin-top:1em">'+accuracyTask+'</p></div></div><p class="readout"><b>For discussion</b> &nbsp; What evidence would convince you that a student can verify a claim independently?</p>';
+ html+='<h2>How would we check for learning?</h2><div class="endnotes"><div><h3>Comfort with AI</h3><p>'+c.post.yes+' of '+c.post.n+' post-survey respondents felt comfortable using AI to generate information.</p><p style="margin-top:1em">'+comfortQuestion+'</p></div><div><h3>Checking accuracy</h3><p>'+r.post.yes+' of '+r.post.n+' post-survey respondents said they knew how to check AI output.</p><p style="margin-top:1em">'+accuracyTask+'</p></div></div><p class="readout"><b>For discussion</b> &nbsp; What evidence would convince you that a student can verify a claim independently?</p>';
  }
  $('#slide').innerHTML=html;$('#area').scrollTop=0;
  $('#deck .progress').style.width=100*(page+1)/7+'%';
